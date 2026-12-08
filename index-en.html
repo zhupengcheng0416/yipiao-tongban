@@ -207,7 +207,12 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad2 = n => String(n).padStart(2, "0");
 function nowStr() { const d = new Date(); return (d.getMonth() + 1) + "/" + d.getDate() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
-function toast(msg) { $("toastRoot").innerHTML = '<div class="toast">' + esc(msg) + "</div>"; setTimeout(() => { $("toastRoot").innerHTML = ""; }, 3400); }
+let toastTimer;
+function toast(msg) {
+  clearTimeout(toastTimer);
+  $("toastRoot").innerHTML = '<div class="toast">' + esc(msg) + "</div>";
+  toastTimer = setTimeout(() => { $("toastRoot").innerHTML = ""; }, 3400);
+}
 function closeModal() { $("modalRoot").innerHTML = ""; }
 
 /* ---------- minimal XLSX writer (stored zip, inline strings) ---------- */
@@ -418,14 +423,21 @@ function effectiveFields(order) {
 </script>
 <script>
 /* ================= actions ================= */
-function go(p) { S.page = p; save(); render(); window.scrollTo(0, 0); }
+function go(p, message = p === S.page ? "Already on this page" : "") {
+  S.page = p; save(); render(); window.scrollTo(0, 0);
+  if (message) toast(message);
+}
 function setRole(r) {
   S.role = r;
   if (r === "Exporter") S.page = "Client Confirmation";
   if (r === "Forwarder" && S.page === "Client Confirmation") { /* forwarder may view the confirm page too */ }
   log("Switched viewpoint to: " + r + " (data kept)"); save(); render();
 }
-function switchOrder(id) { S.cur = id; save(); render(); }
+function switchOrder(id) {
+  const message = (S.cur === id ? "Opened current order " : "Switched to order ") + id;
+  S.cur = id;
+  go(PAGES[0], message);
+}
 function doPrecheck() {
   const o = O();
   o.precheck = runPrecheck(o);
@@ -440,8 +452,9 @@ function importSample() {
 }
 function editSiField(key, val) {
   const o = O(); const si = o.docs.find(d => d.id === "si"); if (!si) return;
+  if (!val) { toast("Enter the new value"); return; }
   const old = si.fields[key].v;
-  if (old === val) return;
+  if (old === val) { toast("No change; version not raised"); return; }
   si.fields[key].v = val; si.fields[key].uncertain = false;
   const wasConfirmed = confirmValid(o, key);
   o.dataVersion++; o.precheck = null;
@@ -558,7 +571,8 @@ function loadReturn(kind) {
   save(); render();
 }
 function postMsg() {
-  const inp = $("msgInput"); const v = inp.value.trim(); if (!v) return;
+  const inp = $("msgInput"); const v = inp.value.trim();
+  if (!v) { toast("Enter a message before sending"); return; }
   O().msgs.push({ role: S.role, t: nowStr(), text: v });
   log(S.role + " posted a message (communication record only; not a business confirmation)");
   save(); render();
@@ -577,7 +591,8 @@ function loadCase(manual) {
   save(); render(); if (manual) toast("Sample case loaded: Shanghai to Antwerp, 100 cartons of tables and chairs");
 }
 function resetAll() {
-  $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>Reset local data?</h3><p class="muted" style="margin-bottom:16px">This clears all orders and records stored in this browser and restores the initial sample case.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="doReset()">Confirm reset</button></div></div></div>';
+  $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>Reset local data?</h3><p class="muted" style="margin-bottom:16px">This clears all orders and records stored in this browser and restores the initial sample case.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" data-modal-primary onclick="doReset()">Confirm reset</button></div></div></div>';
+  $("modalRoot").querySelector("[data-modal-primary]").focus();
 }
 function doReset() { localStorage.removeItem(LS_KEY); S = freshState(); save(); closeModal(); render(); toast("Reset to the initial sample case"); }
 function openNew() {
@@ -588,7 +603,8 @@ function openNew() {
     + '<div class="grid2"><div class="fld"><label>Shipper</label><input type="text" id="nf_shipper" placeholder="e.g. Shanghai Yongtong Furniture Co., Ltd."></div><div class="fld"><label>Booking No.</label><input type="text" id="nf_booking" placeholder="OL-SHA-20261120-001"></div></div>'
     + '<div class="grid2"><div class="fld"><label>Consignee</label><input type="text" id="nf_consignee"></div><div class="fld"><label>Document deadline</label><input type="text" id="nf_deadline" placeholder="e.g. 2026-11-25 18:00"></div></div>'
     + '<p class="muted" style="margin-bottom:14px">A blank order does not inherit the sample case’s files; documents must be imported separately.</p>'
-    + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="doNew()">Create order</button></div></div></div>';
+    + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" data-modal-primary onclick="doNew()">Create order</button></div></div></div>';
+  $("nf_name").focus();
 }
 function doNew() {
   const name = $("nf_name").value.trim(); if (!name) { toast("Please enter an order name"); return; }
@@ -601,7 +617,8 @@ function openJoin() {
   $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>Join with invite code</h3>'
     + '<div class="fld"><label>Enter the order invite code (8 characters)</label><input type="text" id="jf_code" placeholder="e.g. YP16A2B8" style="text-transform:uppercase"></div>'
     + '<p class="muted" style="margin-bottom:14px">Once validated, the order’s confirmation page opens in the Exporter entry. The code works within the browser that stores the order.</p>'
-    + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="doJoin()">Open confirmation page</button></div></div></div>';
+    + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" data-modal-primary onclick="doJoin()">Open confirmation page</button></div></div></div>';
+  $("jf_code").focus();
 }
 function doJoin() {
   const code = $("jf_code").value.trim().toUpperCase();
@@ -1002,6 +1019,25 @@ function render() {
   $("logBox").innerHTML = o.log.length ? o.log.map(l => '<div><span class="t">' + l.t + "</span>" + esc(l.text) + "</div>").join("") : '<div class="muted">No records yet.</div>';
   $("histBox").innerHTML = o.history.length ? o.history.map(x => '<div><span class="t">' + x.t + "</span>V" + x.v + ": " + esc(x.text) + "</div>").join("") : '<div class="muted">No records yet.</div>';
 }
+document.addEventListener("keydown", event => {
+  if (event.isComposing) return;
+  const modal = $("modalRoot").querySelector(".modal");
+  if (modal) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal();
+    } else if (event.key === "Enter" && modal.contains(event.target) && event.target.matches("input")) {
+      event.preventDefault();
+      modal.querySelector("[data-modal-primary]").click();
+    }
+  } else if (event.key === "Enter" && event.target === $("msgInput")) {
+    event.preventDefault();
+    postMsg();
+  }
+});
+$("modalRoot").addEventListener("click", event => {
+  if (event.target.matches(".modalwrap")) closeModal();
+});
 save(); render();
 </script>
 </body>
