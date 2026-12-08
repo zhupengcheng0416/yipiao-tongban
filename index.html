@@ -157,7 +157,7 @@
       <button class="btn ghost" onclick="openJoin()">邀请码加入</button>
       <button class="btn ghost" onclick="startTour()">30 秒快速指引</button>
     </div>
-    <div class="lp-foot">用于货代单证准备与核对。内置上海 → 安特卫普整柜家具出口单证案例。货单及提交记录保存在本机浏览器，邀请码仅在本机浏览器内有效，提单回件为模拟数据。工具不接入船公司接口或支付服务。</div>
+    <div class="lp-foot">用于货代单证准备与核对。内置安特卫普 → 上海整柜家具单证案例，与 11 月 16 日母版商业计划书一致，展示境外发货方至中国收货方的流程，非中国出口试点改配。货单及提交记录保存在本机浏览器，邀请码仅在本机浏览器内有效，提单回件为模拟数据。工具不接入船公司接口或支付服务。</div>
   </div>
 </div>
 <div class="app" id="appRoot">
@@ -275,8 +275,8 @@ const FIELDS = [
   { key: "addr", label: "收货人地址", key_field: true },
   { key: "marks", label: "唛头", key_field: false }
 ];
-const ADDR_NEW = "Meir 88, 2000 Antwerp, Belgium";
-const ADDR_OLD = "Meir 8, 2000 Antwerp, Belgium";
+const ADDR_NEW = "上海市浦东新区临港大道 88 号";
+const ADDR_OLD = "上海市浦东新区临港大道 8 号";
 const LS_KEY = "yipiao-v2";
 
 function sampleDocs() {
@@ -291,9 +291,9 @@ function sampleDocs() {
 }
 function caseOrder() {
   return {
-    id: "YP-20261116-001", name: "桌椅出口 · 上海-安特卫普", from: "上海（Shanghai）", to: "安特卫普（Antwerp）",
-    cargo: "桌椅 / Tables and chairs", bookingNo: "OL-SHA-20261120-001", shipper: "上海甬通家具有限公司",
-    consignee: "Nord Living BV", deadline: "2026-11-19 18:00", invite: "YP16A2B8",
+    id: "YP-20261116-001", name: "桌椅整柜 · 安特卫普 → 上海", from: "安特卫普（Antwerp）", to: "上海（Shanghai）",
+    cargo: "桌椅 / Tables and chairs", bookingNo: "OL-ANR-20261120-001", shipper: "Nord Living BV",
+    consignee: "上海甬通家具有限公司", deadline: "2026-11-19 18:00", invite: "YP16A2B8",
     dataVersion: 2, docs: sampleDocs(), precheck: null, confirmations: {}, confirmRequested: false,
     draft: null, submissions: [], amendments: [], returnDoc: null, returnCheck: null, completed: false,
     msgs: [], log: [{ t: "11/16 09:12", text: "货代创建货单并导入 3 份示例资料（装箱单、商业发票、装运指示草稿）" }],
@@ -335,6 +335,13 @@ for (const order of S.orders) {
   if (!/^YP[A-Z0-9]{6}$/.test(order.invite)) order.invite = newInviteCode();
 }
 function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+const legacyCaseIndex = S.orders.findIndex(order =>
+  order.id === "YP-20261116-001" && order.from === "上海（Shanghai）" && order.to === "安特卫普（Antwerp）"
+);
+if (legacyCaseIndex !== -1) {
+  S.orders[legacyCaseIndex] = caseOrder();
+  save();
+}
 function O() { return S.orders.find(x => x.id === S.cur) || S.orders[0]; }
 function log(text) { O().log.unshift({ t: nowStr(), text: text }); }
 function hist(text, fromConfirmation = false) { O().history.unshift({ v: O().dataVersion, t: nowStr(), text, fromConfirmation }); }
@@ -588,7 +595,7 @@ function loadCase(manual) {
   selectCase(manual);
   if (manual) { S.role = T_FWD; S.page = P_DOCS; }
   if (manual) log("载入案例货单");
-  save(); render(); if (manual) toast("已载入案例：上海 → 安特卫普，100 箱桌椅");
+  save(); render(); if (manual) toast("已载入案例：安特卫普 → 上海，100 箱桌椅");
 }
 function resetAll() {
   $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>重置本机数据？</h3><p class="muted" style="margin-bottom:16px">将清除本机浏览器内全部货单与记录，恢复为初始案例。</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" data-modal-primary onclick="doReset()">确认重置</button></div></div></div>';
@@ -912,7 +919,7 @@ function tourClick(act) {
   TOUR.hint = "";
   if (act === "precheck") { S.role = T_FWD; S.page = P_DOCS; doPrecheck(); return; }
   if (act === "toClient") { setRole(T_CLI); return; }
-  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "请在下方争议项中选择/填写确认内容并填写依据，再点「确认此项」。案例参考值：件数 100 箱；地址选商业发票中的 Meir 88。"; save(); render(); scrollToPage(); return; }
+  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "请在下方争议项中选择/填写确认内容并填写依据，再点「确认此项」。案例参考值：件数 100 箱；地址选商业发票中的临港大道 88 号。"; save(); render(); scrollToPage(); return; }
   if (act === "toFwdDocs") { S.role = T_FWD; go(P_DOCS); return; }
   if (act === "apply") { S.role = T_FWD; S.page = P_DOCS; applyConfirmations(); return; }
   if (act === "genDraft") { S.role = T_FWD; S.page = P_DRAFT; genDraft(); return; }
