@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yipiao Tongban · Freight Document Collaboration (Demo)</title>
+<title>Yipiao Tongban · Freight Forwarder Document Preparation</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6f9; color: #1f2937; }
@@ -102,11 +102,6 @@
   .lp-main { background: #f59e0b; color: #1f2937; font-weight: 700; font-size: 16px; padding: 12px 24px; }
   .lp-main:hover { background: #d97706; color: #fff; }
   .lp-cta .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
-  .lp-30 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px; }
-  .lp-s { background: rgba(255,255,255,.95); color: #1f2937; border-radius: 12px; padding: 14px 16px; }
-  .lp-s .n { font-size: 12px; color: #2563eb; font-weight: 700; margin-bottom: 4px; }
-  .lp-s b { display: block; font-size: 15px; margin-bottom: 6px; }
-  .lp-s span { font-size: 12.5px; color: #4b5563; line-height: 1.65; }
   .lp-foot { font-size: 12px; line-height: 1.7; color: #c7d2fe; border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; }
   .vc-panel { background: #fff; border: 1px solid #dbeafe; border-left: 4px solid #2563eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
   .vc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
@@ -133,7 +128,6 @@
   .tb-btns .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
   @media (max-width: 860px) {
     .lp-title { font-size: 32px; }
-    .lp-30 { grid-template-columns: 1fr; }
     .lp-arrow, .varrow { display: none; }
   }
   #page, #returnPanel { scroll-margin-top: 170px; }
@@ -143,7 +137,7 @@
 <div id="landing" class="landing">
   <div class="lp">
     <div class="lp-top"><span class="lp-brand">Yipiao Tongban <small>FREIGHT FORWARDER DOCUMENTS</small></span><a href="./index.html">中文版</a></div>
-    <h1 class="lp-title">Freight forwarder document tool</h1>
+    <h1 class="lp-title">Freight forwarder document preparation</h1>
     <p class="lp-lead">Pre-check three documents for one shipment and identify discrepancies field by field. The customer confirms only disputed fields against a specific version. The forwarder exports a revised shipping instruction (SI) draft for their usual channel, then checks the returned bill of lading (B/L) against the recorded submission.</p>
     <div class="lp-flow">
       <div class="lp-node"><b>Packing list · Invoice · SI</b><span>Documents for one shipment</span></div>
@@ -157,22 +151,20 @@
       <div class="lp-node"><b>B/L return check</b><span>Compare with the submitted version</span></div>
     </div>
     <div class="lp-cta">
-      <button class="btn lp-main" onclick="startTour()">▶ Start 30-second demo</button>
-      <button class="btn ghost" onclick="enterWorkbench()">Explore the workstation</button>
+      <button class="btn lp-main" onclick="openForwarder()">Enter forwarder workstation</button>
+      <button class="btn " onclick="enterWorkbench(); loadCase(true)">Load sample case</button>
+      <button class="btn " onclick="openForwarder(); openNew()">New blank order</button>
+      <button class="btn ghost" onclick="openJoin()">Join with invite code</button>
+      <button class="btn ghost" onclick="startTour()">30-second quick guide</button>
     </div>
-    <div class="lp-30">
-      <div class="lp-s"><div class="n">① About 10 seconds</div><b>Forwarder pre-check</b><span>The packing list shows 100 cartons and the invoice gives No. 88. The old SI shows 120 cartons and No. 8. Pre-check flags both differences.</span></div>
-      <div class="lp-s"><div class="n">② About 10 seconds</div><b>Confirm disputed fields</b><span>Switch to the customer view and confirm 100 cartons and No. 88 against the version reviewed.</span></div>
-      <div class="lp-s"><div class="n">③ About 10 seconds</div><b>Export and reconcile</b><span>Apply the confirmations to create V3, re-check, export the Excel draft, and reconcile a simulated B/L return.</span></div>
-    </div>
-    <div class="lp-foot">This local demo uses an Antwerp-to-Shanghai sample shipment. Data and submission records stay in this browser. Switch roles to act out both sides. The B/L return uses built-in sample data.</div>
+    <div class="lp-foot">Prepare and reconcile freight documents with a Shanghai → Antwerp FCL furniture sample. Orders and submission records are stored in this browser. Invite codes work within this browser and B/L returns are simulated. Carrier connectivity and payments are outside the tool’s scope.</div>
   </div>
 </div>
 <div class="app" id="appRoot">
   <aside class="side">
     <div class="brand">Yipiao Tongban<small>FREIGHT FORWARDER DOCUMENTS</small></div>
     <div class="nav" id="nav"></div>
-    <div class="note">Pre-check shipment documents, confirm disputed fields, export a revised draft, and reconcile the B/L return. Role switching and invite codes work within this browser.</div>
+    <div class="note"><b>Freight forwarder document preparation</b><br>Pre-check shipment documents, confirm disputed fields, export a revised draft, and reconcile the B/L return. Role switching and invite codes work within this browser.</div>
   </aside>
   <main class="main">
     <div class="headbar">
@@ -182,9 +174,9 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn ghost" onclick="showLanding()">← Home</button>
-        <button class="btn ghost" onclick="startTour()">▶ 30-second demo</button>
+        <button class="btn ghost" onclick="startTour()">30-second quick guide</button>
         <button class="btn ghost" onclick="openJoin()">Join with invite code</button>
-        <button class="btn ghost" onclick="openNew()">+ New order</button>
+        <button class="btn ghost" onclick="openNew()">New blank order</button>
         <button class="btn ghost" onclick="loadCase(true)">Load sample case</button>
       <a class="btn ghost" href="./index.html" style="text-decoration:none">中文版</a>
       </div>
@@ -278,35 +270,44 @@ const FIELDS = [
   { key: "addr", label: "Consignee address", key_field: true },
   { key: "marks", label: "Shipping marks", key_field: false }
 ];
-const ADDR_NEW = "No. 88 Lingang Avenue, Pudong New Area, Shanghai";
-const ADDR_OLD = "No. 8 Lingang Avenue, Pudong New Area, Shanghai";
+const ADDR_NEW = "Meir 88, 2000 Antwerp, Belgium";
+const ADDR_OLD = "Meir 8, 2000 Antwerp, Belgium";
 const LS_KEY = "yipiao-v2-en";
 
 function sampleDocs() {
   return [
     { id: "pl", name: "Packing List.pdf", src: "Uploaded by the exporter", fields: {
-      qty: { on: true, v: "100 cartons" }, weight: { on: true, v: "2,000 kg" }, addr: { on: false, v: "" }, marks: { on: true, v: "YP-SH-100" } } },
+      qty: { on: true, v: "100 cartons" }, weight: { on: true, v: "2,000 kg" }, addr: { on: false, v: "" }, marks: { on: true, v: "YP-ANR-100" } } },
     { id: "ci", name: "Commercial Invoice.pdf", src: "Uploaded by the exporter", fields: {
       qty: { on: true, v: "100 cartons" }, weight: { on: false, v: "" }, addr: { on: true, v: ADDR_NEW }, marks: { on: false, v: "" } } },
     { id: "si", name: "Shipping Instruction (draft, to be updated)", src: "Prepared by the forwarder from previous documents", fields: {
-      qty: { on: true, v: "120 cartons" }, weight: { on: true, v: "2,000 kg" }, addr: { on: true, v: ADDR_OLD }, marks: { on: true, v: "YP-SH-10?", uncertain: true } } }
+      qty: { on: true, v: "120 cartons" }, weight: { on: true, v: "2,000 kg" }, addr: { on: true, v: ADDR_OLD }, marks: { on: true, v: "YP-ANR-10?", uncertain: true } } }
   ];
 }
 function caseOrder() {
   return {
-    id: "YP-20261116-001", name: "Tables and chairs export · Antwerp-Shanghai", from: "Antwerp", to: "Shanghai",
-    cargo: "Tables and chairs", bookingNo: "OL-ANR-20261120-001", shipper: "Antwerp Trading BV",
-    consignee: "Nord Living (Shanghai)", deadline: "2026-11-19 18:00", invite: "YP16A2B8",
+    id: "YP-20261116-001", name: "Tables and chairs export · Shanghai-Antwerp", from: "Shanghai", to: "Antwerp",
+    cargo: "Tables and chairs", bookingNo: "OL-SHA-20261120-001", shipper: "Shanghai Yongtong Furniture Co., Ltd.",
+    consignee: "Nord Living BV", deadline: "2026-11-19 18:00", invite: "YP16A2B8",
     dataVersion: 2, docs: sampleDocs(), precheck: null, confirmations: {}, confirmRequested: false,
     draft: null, submissions: [], amendments: [], returnDoc: null, returnCheck: null, completed: false,
     msgs: [], log: [{ t: "11/16 09:12", text: "Forwarder created the order and imported 3 sample documents (packing list, commercial invoice, shipping instruction draft)" }],
     history: [{ v: 2, t: "11/16 09:12", text: "Document version V2: the shipping instruction still carries the old address and old quantity, pending pre-check" }]
   };
 }
+function newInviteCode() {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let code;
+  do {
+    code = "YP";
+    for (let i = 0; i < 6; i++) code += alphabet[Math.floor(Math.random() * alphabet.length)];
+  } while (code === "YP16A2B8" || S.orders.some(order => order.invite === code));
+  return code;
+}
 function blankOrder(id, f) {
   return {
     id: id, name: f.name, from: f.from, to: f.to, cargo: f.cargo, bookingNo: f.bookingNo || "To be added after booking",
-    shipper: f.shipper || "", consignee: f.consignee || "", deadline: f.deadline || "Not set", invite: "YP" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+    shipper: f.shipper || "", consignee: f.consignee || "", deadline: f.deadline || "Not set", invite: newInviteCode(),
     dataVersion: 1, docs: [], precheck: null, confirmations: {}, confirmRequested: false,
     draft: null, submissions: [], amendments: [], returnDoc: null, returnCheck: null, completed: false,
     msgs: [], log: [{ t: nowStr(), text: "Forwarder created a new blank order (no documents imported)" }],
@@ -320,6 +321,14 @@ function freshState() {
 let S;
 try { S = JSON.parse(localStorage.getItem(LS_KEY)) || freshState(); } catch (e) { S = freshState(); }
 if (!S.orders || !S.orders.length) S = freshState();
+if (!ROLES.includes(S.role)) S.role = S.role === "出口企业" ? ROLES[1] : ROLES[0];
+if (!PAGES.includes(S.page)) {
+  const otherPages = ["一票总览", "资料与预检", "客户确认", "草稿与回件", "套餐与用量"];
+  S.page = PAGES[otherPages.indexOf(S.page)] || PAGES[0];
+}
+for (const order of S.orders) {
+  if (!/^YP[A-Z0-9]{6}$/.test(order.invite)) order.invite = newInviteCode();
+}
 function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
 function O() { return S.orders.find(x => x.id === S.cur) || S.orders[0]; }
 function log(text) { O().log.unshift({ t: nowStr(), text: text }); }
@@ -347,46 +356,49 @@ function diffs(order) {
 }
 function confirmValid(order, key) {
   const c = order.confirmations[key];
-  return !!(c && c.status === "Valid" && c.dataVersion === order.dataVersion);
+  return !!(c && ["有效", "Valid"].includes(c.status) && c.dataVersion === order.dataVersion);
 }
-function pendingConfirmKeys(order) {
-  return diffs(order).filter(r => r.key_field && !confirmValid(order, r.key)).map(r => r.key);
+function ignoredDiff(o, key) {
+  const record = o.confirmations[key];
+  return record?.status === "ignored" && record.dataVersion === o.dataVersion && !!record.basis?.trim();
+}
+function pendingConfirmKeys(o) {
+  return keyDiffKeys(o).filter(key => !confirmValid(o, key));
 }
 function blockers(order) {
   const b = [];
   if (!order.docs.length) b.push({ text: "No documents imported yet; processing cannot start.", page: "Documents & Pre-check", act: "Import documents" });
   else if (!order.precheck || order.precheck.version !== order.dataVersion) b.push({ text: "Current version V" + order.dataVersion + " has not been pre-checked yet.", page: "Documents & Pre-check", act: "Run pre-check" });
   else {
-    diffs(order).forEach(r => {
+    diffs(order).filter(r => !ignoredDiff(order, r.key)).forEach(r => {
       if (r.key_field && !confirmValid(order, r.key)) b.push({ text: "Key difference unresolved: '" + r.label + "' differs across documents and has no valid confirmation bound to the current version.", page: "Client Confirmation", act: "Handle confirmation" });
-      else if (r.key_field && confirmValid(order, r.key)) b.push({ text: "'" + r.label + "' has been confirmed by the client, but the shipping instruction has not been updated from the confirmation yet.", page: "Documents & Pre-check", act: "Update documents" });
+      else if (r.key_field) b.push({ text: "Key difference: " + r.label + " still differs across documents. Apply the confirmation or review the sources.", page: P_DOCS, act: "Review documents" });
       else b.push({ text: "'" + r.label + "' differs (non-key field); please note it in the draft.", page: "Documents & Pre-check", act: "View" });
     });
   }
   if (b.length === 0) {
-    if (!order.draft || order.draft.version !== order.dataVersion) b.push({ text: "Documents are consistent; no draft has been generated for the current version yet.", page: "Draft & Return", act: "Generate draft" });
-    else if (!order.submissions.length) b.push({ text: "Draft generated; submission not recorded yet.", page: "Draft & Return", act: "Record submission" });
+    if (!draftCurrent(order)) b.push({ text: "Generate a draft for the current version.", page: P_DRAFT, act: "Generate draft" });
+    else if (!currentSubmission(order)) b.push({ text: "Draft generated; submission not recorded yet.", page: "Draft & Return", act: "Record submission" });
     else if (!order.returnDoc) b.push({ text: "Submitted; waiting for the return document.", page: "Draft & Return", act: "Load return document" });
-    else if (order.returnCheck && !order.returnCheck.ok) b.push({ text: "The return document does not match the confirmed version; further handling is required.", page: "Draft & Return", act: "Check return document" });
+    else if (!verificationComplete(order)) b.push({ text: "The return document does not match the confirmed version; further handling is required.", page: "Draft & Return", act: "Check return document" });
   }
   return b;
 }
 function progressSteps(order) {
   const hasDocs = order.docs.length > 0;
   const checked = !!(order.precheck && order.precheck.version === order.dataVersion);
-  const noDiff = checked && diffs(order).filter(r => r.key_field).length === 0;
-  const confirmed = checked && diffs(order).length >= 0 && pendingConfirmKeys(order).length === 0 && diffs(order).some(r => r.key_field);
+  const confirmed = checked && pendingConfirmKeys(order).length === 0;
   const drafted = !!(order.draft && order.draft.version === order.dataVersion);
-  const submitted = order.submissions.length > 0;
+  const submitted = !!currentSubmission(order);
   const returned = !!order.returnDoc;
-  const done = order.completed;
+  const done = verificationComplete(order);
   const raw = [
     { label: "Import documents", done: hasDocs },
     { label: "Run pre-check", done: checked },
-    { label: "Client Confirmation", done: noDiff || confirmed },
+    { label: "Client Confirmation", done: confirmed },
     { label: "Generate draft", done: drafted },
     { label: "Submit", done: submitted },
-    { label: "Return check", done: returned && order.returnCheck && order.returnCheck.ok },
+    { label: "Return check", done: submitted && returned && order.returnCheck?.ok },
     { label: "Done", done: done }
   ];
   let curSet = false;
@@ -422,8 +434,8 @@ function doPrecheck() {
 }
 function importSample() {
   const o = O(); o.docs = sampleDocs(); o.dataVersion++; o.precheck = null;
-  hist("Imported the demo document pack (3 sample documents); document version raised to V" + o.dataVersion);
-  log("Forwarder imported the demo document pack (sample fields; not a claim of general file-recognition capability)");
+  hist("Imported the sample document pack (3 sample documents); document version raised to V" + o.dataVersion);
+  log("Forwarder imported the sample document pack (built-in fields)");
   save(); render(); toast("3 sample documents imported");
 }
 function editSiField(key, val) {
@@ -431,31 +443,51 @@ function editSiField(key, val) {
   const old = si.fields[key].v;
   if (old === val) return;
   si.fields[key].v = val; si.fields[key].uncertain = false;
+  const wasConfirmed = confirmValid(o, key);
   o.dataVersion++; o.precheck = null;
   const c = o.confirmations[key];
-  if (c && c.status === "Valid" && c.value !== val) { c.status = "Invalidated"; log("Forwarder edited shipping instruction '" + FIELDS.find(f => f.key === key).label + "'; the previous client confirmation for this field is now invalid and must be re-confirmed"); }
-  if (o.submissions.length && !o.completed) { o.amendments.push({ t: nowStr(), text: "Post-submission edit of '" + FIELDS.find(f => f.key === key).label + "': " + old + " → " + val + " (original submission record kept; an amendment item was added)" }); log("Submitted documents were edited; an amendment item was added and the original submission record kept"); }
+  if (wasConfirmed && c.value !== val) { c.status = "Invalidated"; log("Forwarder edited shipping instruction '" + FIELDS.find(f => f.key === key).label + "'; the previous client confirmation for this field is now invalid and must be re-confirmed"); }
+  if (o.submissions.length) { o.amendments.push({ t: nowStr(), text: "Post-submission edit of '" + FIELDS.find(f => f.key === key).label + "': " + old + " → " + val + " (original submission record kept; an amendment item was added)" }); log("Submitted documents were edited; an amendment item was added and the original submission record kept"); }
   hist("Shipping instruction '" + FIELDS.find(f => f.key === key).label + "' changed from " + old + " to " + val + "; document version raised to V" + o.dataVersion);
   log("Forwarder updated shipping instruction '" + FIELDS.find(f => f.key === key).label + "': " + old + " → " + val);
   save(); render(); toast("Updated; document version raised to V" + o.dataVersion + "; please run the pre-check again");
 }
 function saveSi(btn) { const inp = btn.parentElement.querySelector("input"); editSiField(btn.dataset.k, inp.value.trim()); }
 function sendConfirmRequest() {
-  const o = O(); o.confirmRequested = true;
-  log("Forwarder sent a confirmation request to the exporter (invite code " + o.invite + "), items pending: " + pendingConfirmKeys(o).length + " item(s)");
-  save(); render(); toast("Confirmation request sent: the client opens this order’s confirmation page with the invite code");
+  const o = O(); o.confirmRequested = o.dataVersion;
+  log("Forwarder opened a local confirmation request (invite code " + o.invite + "), items pending: " + pendingConfirmKeys(o).length + " item(s)");
+  save(); render(); toast("Confirmation request opened. The client can use the invite code in this browser.");
+}
+function ignoreDiff(btn) {
+  const o = O();
+  const key = btn.dataset.k;
+  if (S.role !== "Forwarder" || !pendingConfirmKeys(o).includes(key)) return;
+  const basis = btn.parentElement.querySelector("input").value.trim();
+  if (!basis) { toast("Enter a reason for ignoring this difference"); return; }
+  o.confirmations[key] = { basis, by: "Forwarder", at: nowStr(), dataVersion: o.dataVersion, status: "ignored" };
+  log("Forwarder ignored a difference in V" + o.dataVersion + " · " + FIELDS.find(f => f.key === key).label + " · " + basis);
+  save(); render(); toast("Reason recorded; source values are unchanged");
+}
+function quantityUnit(o) {
+  const source = o.docs.find(d => d.id === "pl")?.fields.qty.v;
+  return source?.match(/^\d+(.*)$/)?.[1] || " cartons";
 }
 function clientConfirm(key) {
   const o = O();
+  if (S.role !== "Exporter" || !pendingConfirmKeys(o).includes(key)) return;
   let value = "", basis = "";
-  if (key === "qty") { value = ($("cf_qty") ? $("cf_qty").value.trim() : ""); basis = $("cf_qty_basis") ? $("cf_qty_basis").value.trim() : ""; if (!value) { toast("Please enter the final quantity first"); return; } value = value + " cartons"; }
+  if (key === "qty") { value = ($("cf_qty") ? $("cf_qty").value.trim() : ""); basis = $("cf_qty_basis") ? $("cf_qty_basis").value.trim() : ""; if (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) { toast("Enter a valid positive whole number"); return; } value += quantityUnit(o); }
   if (key === "addr") { const r = document.querySelector("input[name=cf_addr]:checked"); if (!r) { toast("Please select the consignee address for this shipment first"); return; } value = r.value; basis = $("cf_addr_basis") ? $("cf_addr_basis").value.trim() : ""; }
-  o.confirmations[key] = { value: value, basis: basis || "(no basis provided)", by: "Exporter", at: nowStr(), dataVersion: o.dataVersion, status: "Valid" };
+  if (!basis) { toast("Enter the basis for your confirmation"); return; }
+  const attachment = $("cf_attachment_" + key)?.files[0]?.name || "";
+  o.confirmations[key] = { value, basis, attachment, by: "Exporter", at: nowStr(), dataVersion: o.dataVersion, status: "Valid" };
   log("Exporter confirmed '" + FIELDS.find(f => f.key === key).label + "'= " + value + " (bound to document version V" + o.dataVersion + ")");
-  save(); render(); toast("Confirmed and bound to the current version; the forwarder sees the result on switching back");
+  save(); render(); toast("Confirmation saved for this document version and visible on the forwarder workstation.");
 }
 function applyConfirmations() {
-  const o = O(); const si = o.docs.find(d => d.id === "si"); if (!si) return;
+  const o = O();
+  if (S.role !== T_FWD || pendingConfirmKeys(o).length) return;
+  const si = o.docs.find(d => d.id === "si"); if (!si) return;
   const changed = unappliedKeys(o).map(k => {
     si.fields[k].v = o.confirmations[k].value;
     return FIELDS.find(f => f.key === k).label;
@@ -470,25 +502,31 @@ function genDraft() {
   const o = O();
   if (!canGenerateDraft(o)) return;
   const ef = effectiveFields(o);
-  o.draft = { version: o.dataVersion, at: nowStr(), fields: ef };
+  o.draft = { version: o.dataVersion, revision: o.submissions.length + 1, at: nowStr(), fields: ef, reviewNotes: draftReviewNotes(o) };
   if (!S.billed.includes(o.id)) S.billed.push(o.id);
   log("Generated the shipping instruction draft (based on document version V" + o.dataVersion + "); this order now counts toward plan usage (re-checks and re-exports of the same order are not counted again)");
   save(); render(); toast("Draft generated; Excel download is available");
 }
+function draftReviewNotes(o) {
+  const unc = o.precheck.rows.filter(r => r.status === "unc").map(r => r.label + " has uncertain recognition; please verify against the source document");
+  const na = o.precheck.rows.filter(r => r.status === "na").map(r => r.label + " was not covered by the cross-document check");
+  const differences = diffs(o).map(r => ignoredDiff(o, r.key)
+    ? r.label + " ignored: " + o.confirmations[r.key].basis
+    : r.label + " differs across documents");
+  return unc.concat(na, differences);
+}
 function draftRows(o) {
   const d = o.draft; const ef = d.fields;
-  const unc = o.precheck ? o.precheck.rows.filter(r => r.status === "unc").map(r => r.label + " has uncertain recognition; please verify against the source document") : [];
-  const na = o.precheck ? o.precheck.rows.filter(r => r.status === "na").map(r => r.label + " was not covered by the cross-document check") : [];
-  const hints = unc.concat(na);
+  const hints = d.reviewNotes ?? (draftCurrent(o) && checkedNow(o) ? draftReviewNotes(o) : []);
   return [
-    ["Shipping instruction draft (Demo)", ""],
+    ["Shipping instruction draft", ""],
     ["Order No.", o.id], ["Booking No.", o.bookingNo],
     ["Shipper", o.shipper], ["Consignee", o.consignee], ["Consignee address", ef.addr],
     ["Origin", o.from], ["Destination", o.to],
     ["Cargo name", o.cargo], ["Quantity", ef.qty], ["Gross weight", ef.weight], ["Shipping marks", ef.marks],
     ["Document version", "V" + d.version], ["Generated at", d.at],
-    ["Review notes", hints.length ? hints.join("; ") : "None (key fields verified consistent across documents)"],
-    ["Note", "This draft was generated by Yipiao Tongban from the confirmed fields; it is a demo document, not an official carrier document。"]
+    ["Review notes", hints.length ? hints.join("; ") : "—"],
+    ["Note", "Use this draft to prepare shipping instructions through your usual channel."]
   ];
 }
 function exportDraft() {
@@ -499,21 +537,24 @@ function exportDraft() {
 }
 function recordSubmit() {
   const o = O();
-  o.submissions.push({ t: nowStr(), version: o.draft.version, snapshot: Object.assign({}, o.draft.fields) });
-  o.returnDoc = null; o.returnCheck = null;
+  const reason = submitBlocker(o);
+  if (reason) { toast(reason); return; }
+  o.submissions.push({ t: nowStr(), version: o.draft.version, draftRevision: o.draft.revision, snapshot: Object.assign({}, o.draft.fields) });
+  o.returnDoc = null; o.returnCheck = null; o.completed = false;
   log("Forwarder recorded a simulated submission for draft V" + o.draft.version + " and saved the snapshot for the B/L return check");
   save(); render(); toast("Submission recorded; waiting for the return document");
 }
 function loadReturn(kind) {
-  const o = O(); const sub = o.submissions[o.submissions.length - 1]; if (!sub) return;
+  const o = O(); const sub = currentSubmission(o); if (!sub || !canGenerateDraft(o)) return;
   const snap = sub.snapshot;
-  if (kind === "old") o.returnDoc = { kind: "Simulated B/L draft (return)", at: nowStr(), fields: { qty: snap.qty, weight: snap.weight, addr: ADDR_OLD, marks: snap.marks } };
+  if (kind === "old") o.returnDoc = { kind: "Simulated B/L draft (return)", at: nowStr(), fields: { qty: snap.qty, weight: snap.weight, addr: snap.addr === ADDR_OLD ? ADDR_NEW : ADDR_OLD, marks: snap.marks } };
   else o.returnDoc = { kind: "Corrected B/L draft (return)", at: nowStr(), fields: { qty: snap.qty, weight: snap.weight, addr: snap.addr, marks: snap.marks } };
   const mism = [];
   ["qty", "weight", "addr", "marks"].forEach(k => { if (o.returnDoc.fields[k] !== snap[k]) mism.push({ key: k, label: FIELDS.find(f => f.key === k).label, submitted: snap[k], returned: o.returnDoc.fields[k] }); });
   o.returnCheck = { ok: mism.length === 0, mism: mism, at: nowStr() };
   log("Loaded return document '" + o.returnDoc.kind + "' and checked it: " + (mism.length ? mism.length + " item(s) differ from the submitted version" : "matches the submitted version"));
-  if (o.returnCheck.ok && o.amendments.length === 0) { o.completed = true; log("Return check passed; this order’s document flow is complete (document preparation and verification only, not cargo transport or delivery)"); }
+  o.completed = o.returnCheck.ok;
+  if (o.completed) { log("Return check passed; this order’s document flow is complete (document preparation and verification only, not cargo transport or delivery)"); }
   save(); render();
 }
 function postMsg() {
@@ -522,22 +563,29 @@ function postMsg() {
   log(S.role + " posted a message (communication record only; not a business confirmation)");
   save(); render();
 }
+function selectCase(refresh) {
+  const id = "YP-20261116-001";
+  const index = S.orders.findIndex(o => o.id === id);
+  if (index === -1) S.orders.unshift(caseOrder());
+  else if (refresh) S.orders[index] = caseOrder();
+  S.cur = id;
+}
 function loadCase(manual) {
-  const exists = S.orders.find(x => x.id === "YP-20261116-001");
-  if (!exists) S.orders.unshift(caseOrder());
-  S.cur = "YP-20261116-001";
-  if (manual) log("Loaded the demo sample order");
-  save(); render(); if (manual) toast("Sample case loaded: Antwerp to Shanghai, 100 cartons of tables and chairs");
+  selectCase(manual);
+  if (manual) { S.role = T_FWD; S.page = P_DOCS; }
+  if (manual) log("Loaded the sample case");
+  save(); render(); if (manual) toast("Sample case loaded: Shanghai to Antwerp, 100 cartons of tables and chairs");
 }
 function resetAll() {
-  $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>Reset demo data?</h3><p class="muted" style="margin-bottom:16px">This clears all orders and records stored in this browser and restores the initial sample case.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="doReset()">Confirm reset</button></div></div></div>';
+  $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>Reset local data?</h3><p class="muted" style="margin-bottom:16px">This clears all orders and records stored in this browser and restores the initial sample case.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="doReset()">Confirm reset</button></div></div></div>';
 }
 function doReset() { localStorage.removeItem(LS_KEY); S = freshState(); save(); closeModal(); render(); toast("Reset to the initial sample case"); }
 function openNew() {
   $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>New order (blank)</h3>'
-    + '<div class="fld"><label>Order name</label><input type="text" id="nf_name" placeholder="e.g. Fabric export · Rotterdam-Shanghai"></div>'
-    + '<div class="grid2"><div class="fld"><label>Origin</label><input type="text" id="nf_from"></div><div class="fld"><label>Destination</label><input type="text" id="nf_to"></div></div>'
+    + '<div class="fld"><label>Order name</label><input type="text" id="nf_name" placeholder="e.g. Fabric export · Shanghai-Rotterdam"></div>'
+    + '<div class="grid2"><div class="fld"><label>Origin</label><input type="text" id="nf_from" placeholder="e.g. Shanghai"></div><div class="fld"><label>Destination</label><input type="text" id="nf_to" placeholder="e.g. Rotterdam"></div></div>'
     + '<div class="fld"><label>Cargo</label><input type="text" id="nf_cargo" placeholder="e.g. Fabrics"></div>'
+    + '<div class="grid2"><div class="fld"><label>Shipper</label><input type="text" id="nf_shipper" placeholder="e.g. Shanghai Yongtong Furniture Co., Ltd."></div><div class="fld"><label>Booking No.</label><input type="text" id="nf_booking" placeholder="OL-SHA-20261120-001"></div></div>'
     + '<div class="grid2"><div class="fld"><label>Consignee</label><input type="text" id="nf_consignee"></div><div class="fld"><label>Document deadline</label><input type="text" id="nf_deadline" placeholder="e.g. 2026-11-25 18:00"></div></div>'
     + '<p class="muted" style="margin-bottom:14px">A blank order does not inherit the sample case’s files; documents must be imported separately.</p>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="doNew()">Create order</button></div></div></div>';
@@ -545,23 +593,25 @@ function openNew() {
 function doNew() {
   const name = $("nf_name").value.trim(); if (!name) { toast("Please enter an order name"); return; }
   const id = "YP-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 900);
-  const o = blankOrder(id, { name: name, from: $("nf_from").value.trim() || "—", to: $("nf_to").value.trim() || "—", cargo: $("nf_cargo").value.trim() || "—", consignee: $("nf_consignee").value.trim(), deadline: $("nf_deadline").value.trim() || "Not set", shipper: "", bookingNo: "" });
+  const o = blankOrder(id, { name: name, from: $("nf_from").value.trim() || "—", to: $("nf_to").value.trim() || "—", cargo: $("nf_cargo").value.trim() || "—", consignee: $("nf_consignee").value.trim(), deadline: $("nf_deadline").value.trim() || "Not set", shipper: $("nf_shipper").value.trim(), bookingNo: $("nf_booking").value.trim() });
   S.orders.push(o); S.cur = id; S.role = "Forwarder"; S.page = "Overview";
   closeModal(); save(); render(); toast("New blank order created: " + id);
 }
 function openJoin() {
   $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>Join with invite code</h3>'
-    + '<div class="fld"><label>Enter the order invite code (8 characters)</label><input type="text" id="jf_code" placeholder="e.g. YP16A2B8" maxlength="8" style="text-transform:uppercase"></div>'
-    + '<p class="muted" style="margin-bottom:14px">Once validated, the order’s confirmation page opens in the Exporter entry. This is currently a local demo: the code is only valid in this browser and there is no real cross-device collaboration.</p>'
+    + '<div class="fld"><label>Enter the order invite code (8 characters)</label><input type="text" id="jf_code" placeholder="e.g. YP16A2B8" style="text-transform:uppercase"></div>'
+    + '<p class="muted" style="margin-bottom:14px">Once validated, the order’s confirmation page opens in the Exporter entry. The code works within the browser that stores the order.</p>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="doJoin()">Open confirmation page</button></div></div></div>';
 }
 function doJoin() {
   const code = $("jf_code").value.trim().toUpperCase();
+  if (!code) { toast("Enter an invite code"); return; }
+  if (!/^YP[A-Z0-9]{6}$/.test(code)) { toast("Use 8 characters: YP followed by 6 letters or digits"); return; }
   const o = S.orders.find(x => x.invite === code);
   if (!o) { toast("Invalid invite code: no matching order"); return; }
   S.cur = o.id; S.role = "Exporter"; S.page = "Client Confirmation";
   o.log.unshift({ t: nowStr(), text: "Exporter entered this order’s confirmation page with the invite code" });
-  closeModal(); save(); render(); toast("Opened the confirmation page of order " + o.id + "");
+  closeModal(); save(); enterWorkbench(); toast("Opened the confirmation page of order " + o.id + "");
 }
 </script>
 <script>
@@ -571,10 +621,10 @@ function pageOverview(o) {
   const steps = progressSteps(o).map(s => '<div class="step' + (s.done ? " done" : s.now ? " now" : "") + '">' + (s.done ? "✓ " : "") + s.label + "</div>").join("");
   let h = '<div class="panel"><h3>Document processing progress<span class="tag">"Completed" here means documents prepared and verified, not cargo transported or delivered</span></h3><div class="steps">' + steps + "</div></div>";
   h += '<div class="panel"><h3>Blocking issues & next step</h3>';
-  if (o.completed) h += '<div class="okbox">This order’s document flow is complete: the return document matches the confirmed version, and the draft, submission and return records are all on file.</div>';
+  if (verificationComplete(o)) h += '<div class="okbox">This order’s document flow is complete: the return document matches the confirmed version, and the draft, submission and return records are all on file.</div>';
   else if (bl.length) bl.forEach((b, i) => { h += '<div class="blocker">' + esc(b.text) + (i === 0 && S.role === "Forwarder" ? ' <button class="btn sm" style="margin-left:8px" data-p="' + b.page + '" onclick="go(this.dataset.p)">' + b.act + '</button>' : "") + "</div>"; });
   else h += '<div class="okbox">No blocking issues at the moment.</div>';
-  if (S.role === "Forwarder") h += '<p class="muted">Invite code for this order: <b>' + o.invite + '</b> (the client uses it to open the confirmation page; local demo, no cross-device collaboration)</p>';
+  if (S.role === "Forwarder") h += '<p class="muted">Invite code for this order: <b>' + o.invite + '</b> (the client uses this code to open the confirmation page within this browser)</p>';
   h += "</div>";
   h += '<div class="panel"><h3>Order details</h3><div class="tblwrap"><table><tr><th style="width:110px">Order No.</th><td>' + o.id + '</td><th style="width:110px">Booking No.</th><td>' + esc(o.bookingNo) + '</td></tr>'
     + '<tr><th>Route</th><td>' + esc(o.from) + " → " + esc(o.to) + '</td><th>Document deadline</th><td>' + esc(o.deadline) + '</td></tr>'
@@ -591,7 +641,7 @@ function statusPill(st) {
 function pageDocs(o) {
   let h = "";
   if (!o.docs.length) {
-    h += '<div class="panel"><h3>Documents & Pre-check</h3><p class="muted" style="margin-bottom:12px">This order has no documents yet. A blank order does not inherit the sample case files; you can import the demo document pack to try the pre-check (sample fields; not a claim of general file-recognition capability).</p><button class="btn" onclick="importSample()">Import demo document pack (3 sample documents)</button></div>';
+    h += '<div class="panel"><h3>Documents & Pre-check</h3><p class="muted" style="margin-bottom:12px">This order has no documents yet. Import the sample document pack to run a pre-check (built-in fields).</p><button class="btn" onclick="importSample()">Import sample document pack (3 sample documents)</button></div>';
     return h;
   }
   h += '<div class="panel"><h3>Files & extracted fields<span class="tag">Sample fields; not a claim of general file-recognition capability</span></h3>';
@@ -616,16 +666,25 @@ function pageDocs(o) {
   else if (o.precheck.version !== o.dataVersion) h += '<div class="warnbox" style="margin-top:10px">Documents have moved to V' + o.dataVersion + "; the results below are for V" + o.precheck.version + " and are outdated. Please run the pre-check again.</div>" + precheckTable(o);
   else h += precheckTable(o);
   h += "</div>";
-  const appl = unappliedKeys(o);
+  const appl = pendingConfirmKeys(o).length ? [] : unappliedKeys(o);
   if (S.role === "Forwarder" && appl.length) h += '<div class="panel"><div class="okbox" style="margin-bottom:10px">Client has confirmed: ' + appl.map(k => FIELDS.find(f => f.key === k).label + " = " + esc(o.confirmations[k].value)).join("; ") + '. Apply them to the shipping instruction in one click to create a new document version.</div><button class="btn" onclick="applyConfirmations()">Update shipping instruction from confirmations</button></div>';
   return h;
+}
+function ignoreControls(key) {
+  return '<div class="fld"><label>Reason for ignoring (required)<input type="text" required></label><button class="btn ghost sm" data-k="' + esc(key) + '" onclick="ignoreDiff(this)">Mark as false positive / not applicable</button></div>';
+}
+function ignoredNote(o, key) {
+  const record = o.confirmations[key];
+  return '<p class="muted">' + esc(record.by) + " · Resolved by ignoring" + ' · V' + record.dataVersion + ' · ' + esc(record.at) + '<br>' + "Reason: " + esc(record.basis) + '</p>';
 }
 function precheckTable(o) {
   const p = o.precheck;
   let h = '<div class="tblwrap" style="margin-top:12px"><table><tr><th style="width:90px">Field</th><th>Values by document (source text)</th><th style="width:110px">Status</th><th style="width:200px">Note</th></tr>';
   p.rows.forEach(r => {
     const vals = r.parts.length ? r.parts.map(x => esc(x.doc.split(" ")[0]) + ": " + esc(x.f.v) + (x.f.uncertain ? " (Uncertain recognition)" : "")).join("<br>") : "—";
-    h += "<tr><td>" + r.label + (r.key_field ? ' <span class="pill info">Key</span>' : "") + "</td><td>" + vals + "</td><td>" + statusPill(r.status) + "</td><td>" + esc(r.detail) + "</td></tr>";
+    const resolution = ignoredDiff(o, r.key) && p.version === o.dataVersion ? ignoredNote(o, r.key)
+      : S.role === "Forwarder" && pendingConfirmKeys(o).includes(r.key) ? ignoreControls(r.key) : "";
+    h += "<tr><td>" + r.label + (r.key_field ? ' <span class="pill info">Key</span>' : "") + "</td><td>" + vals + "</td><td>" + statusPill(r.status) + "</td><td>" + esc(r.detail) + resolution + "</td></tr>";
   });
   h += '</table></div><p class="muted" style="margin-top:8px">Pre-check run at ' + p.at + ' · based on document version V' + p.version + '. Consistent / Inconsistent / Not covered / Uncertain recognition are shown separately; uncovered items are not hidden behind a green pass.</p>';
   return h;
@@ -634,21 +693,29 @@ function confirmItemHtml(o, key) {
   const r = o.precheck.rows.find(x => x.key === key); if (!r) return "";
   const c = o.confirmations[key];
   const valid = confirmValid(o, key);
+  const ignored = ignoredDiff(o, key);
   const orig = r.parts.map(x => esc(x.doc.split(" ")[0]) + ": " + esc(x.f.v)).join("; ");
-  let h = '<div class="citem' + (valid ? " done" : "") + '">';
+  let h = '<div class="citem' + (valid || ignored ? " done" : "") + '">';
   if (key === "qty") h += '<div class="q">Quantity differs: ' + orig + '. Please confirm the final quantity and provide a basis.</div><div class="orig">Source text: ' + orig + '</div>';
-  else h += '<div class="q">Consignee address has changed: ' + orig + '. Please confirm whether the new address applies to this shipment’s documents.</div><div class="orig">Source text: ' + orig + '</div>';
+  else h += '<div class="q">Consignee addresses differ: ' + orig + '. Select the address for this shipment and provide a reason.</div><div class="orig">Source text: ' + orig + '</div>';
   if (valid) {
-    h += '<p style="font-size:13px">✅ Confirmed: <b>' + esc(c.value) + '</b> | Basis: ' + esc(c.basis) + '<br><span class="muted">Confirmed by: ' + c.by + " | Time: " + c.at + " | Bound to document version: V" + c.dataVersion + "</span></p>";
+    h += '<p style="font-size:13px">✅ Confirmed: <b>' + esc(c.value) + '</b> | Basis: ' + esc(c.basis) + (c.attachment ? "<br>" + esc(c.attachment) : "") + '<br><span class="muted">Confirmed by: ' + c.by + " | Time: " + c.at + " | Bound to document version: V" + c.dataVersion + "</span></p>";
+  } else if (ignored) {
+    h += ignoredNote(o, key);
   } else if (c) {
     h += '<div class="warnbox">The earlier confirmation is invalid (documents were edited or the version changed). Please confirm again.</div>';
   }
-  if (S.role === "Exporter" && !valid) {
-    if (key === "qty") h += '<div class="fld"><label>Final quantity (cartons)</label><input type="number" id="cf_qty" min="1" placeholder="e.g. 100"></div><div class="fld"><label>Basis (describe it; attachment below)</label><input type="text" id="cf_qty_basis" placeholder="e.g. per packing list and invoice; warehouse release attached"></div>';
-    else h += '<div class="fld"><label>Select the address to use for this shipment</label><label style="display:block;font-size:13px;color:#1f2937;margin:6px 0"><input type="radio" name="cf_addr" value="' + ADDR_NEW + '"> New address (commercial invoice): ' + ADDR_NEW + '</label><label style="display:block;font-size:13px;color:#1f2937"><input type="radio" name="cf_addr" value="' + ADDR_OLD + '"> Old address (shipping instruction): ' + ADDR_OLD + '</label></div><div class="fld"><label>Basis</label><input type="text" id="cf_addr_basis" placeholder="e.g. consignee notified the change in writing"></div>';
-    h += '<div class="fld"><label>Attachment (optional; the demo records the file name only)</label><input type="file"></div><button class="btn" data-k="' + key + '" onclick="clientConfirm(this.dataset.k)">Confirm this item</button>';
+  if (S.role === "Exporter" && !valid && !ignored) {
+    if (key === "qty") h += '<div class="fld"><label>Final quantity (cartons)</label><input type="number" id="cf_qty" min="1" placeholder="e.g. 100"></div><div class="fld"><label>Basis (required)</label><input type="text" id="cf_qty_basis" placeholder="e.g. per packing list and invoice"></div>';
+    else {
+      const options = [...new Map(r.parts.map(part => [part.f.v, part.doc]))];
+      h += '<div class="fld"><label>Select the address to use for this shipment</label>'
+        + options.map(([value, doc]) => '<label style="display:block;margin:6px 0"><input type="radio" name="cf_addr" value="' + esc(value) + '"> ' + esc(value) + ' · ' + esc(doc) + '</label>').join("")
+        + '</div><div class="fld"><label>Basis (required)</label><input type="text" id="cf_addr_basis" placeholder="e.g. consignee notified the change in writing"></div>';
+    }
+    h += '<div class="fld"><label>Attachment (optional; file name only)</label><input type="file" id="cf_attachment_' + esc(key) + '"></div><button class="btn" data-k="' + key + '" onclick="clientConfirm(this.dataset.k)">Confirm this item</button>';
   }
-  if (S.role === "Forwarder") h += '<p class="muted">' + (valid ? "Confirmed by the client; see the record above." : "Waiting for the client. The forwarder cannot tick this off on the client’s behalf: the confirmation must be made by the client on this page and is bound to a version.") + "</p>";
+  if (S.role === "Forwarder" && !valid && !ignored) h += ignoreControls(key);
   h += "</div>";
   return h;
 }
@@ -658,7 +725,7 @@ function pageConfirm(o) {
     h += '<div class="panel"><h3>Client Confirmation</h3><p class="muted">' + (o.docs.length ? "Document version V" + o.dataVersion + " has not been pre-checked yet, so there is nothing to confirm. The forwarder runs the pre-check under Documents & Pre-check first; differences then generate confirmation items automatically." : "This order has no documents yet.") + "</p></div>";
     return h;
   }
-  const keys = diffs(o).filter(r => r.key_field).map(r => r.key);
+  const keys = diffs(o).filter(r => r.key_field && (S.role === "Forwarder" || !ignoredDiff(o, r.key))).map(r => r.key);
   const pend = pendingConfirmKeys(o);
   if (S.role === "Exporter") {
     h += '<div class="panel"><h3>Items awaiting your confirmation</h3>';
@@ -670,8 +737,8 @@ function pageConfirm(o) {
     if (!keys.length) h += '<div class="okbox">The current version has no key differences; no client confirmation is needed.</div>';
     else {
       h += '<p class="muted" style="margin-bottom:10px">Confirmation items are generated automatically from pre-check differences. The forwarder organizes the questions and sends a confirmation request; the client confirms item by item in their own entry, and the results appear here directly, with no need to re-organize the client’s replies.</p>';
-      if (!o.confirmRequested) h += '<button class="btn" onclick="sendConfirmRequest()">Send confirmation request (invite code ' + o.invite + ')</button>';
-      else h += '<p class="muted" style="margin-bottom:10px">Confirmation request sent; waiting for the client (pending: ' + pend.length + " item(s)).</p>";
+      if (pend.length && o.confirmRequested !== o.dataVersion) h += '<button class="btn" onclick="sendConfirmRequest()">Send confirmation request (invite code ' + o.invite + ')</button>';
+      else if (pend.length) h += '<p class="muted" style="margin-bottom:10px">Confirmation request open in this browser (pending: ' + pend.length + " item(s)).</p>";
       h += keys.map(k => confirmItemHtml(o, k)).join("");
     }
     h += "</div>";
@@ -682,8 +749,8 @@ function pageConfirm(o) {
 <script>
 function pageDraft(o) {
   let h = '<div class="panel"><h3>Draft generation & download</h3>';
-  const bl = blockers(o);
   const canDraft = canGenerateDraft(o);
+  const submitReason = submitBlocker(o);
   if (!canDraft) h += '<div class="blocker">A draft cannot be generated yet: key differences are unresolved or the current version has not been pre-checked, so the order cannot enter a submittable state. Please clear the blocking issues under Documents & Pre-check and Client Confirmation first.</div>';
   else if (S.role === "Forwarder") h += '<button class="btn" onclick="genDraft()">' + (o.draft && o.draft.version === o.dataVersion ? "Regenerate draft" : "Generate shipping instruction draft") + "</button>";
   if (o.draft) {
@@ -694,14 +761,19 @@ function pageDraft(o) {
   }
   h += "</div>";
   h += '<div class="panel" id="returnPanel"><h3>Submission & return document<span class="tag">Carrier feedback lives in this module, shown with simulated return documents</span></h3>';
+  if (S.role === "Forwarder" && !currentSubmission(o)) {
+    h += '<button class="btn" onclick="recordSubmit()"' + (submitReason ? ' disabled' : '') + '>Record simulated submission</button>';
+    if (submitReason) h += '<p class="muted" style="margin-top:8px">' + esc(submitReason) + '</p>';
+  }
   if (!o.submissions.length) {
     h += '<p class="muted" style="margin-bottom:10px">Record a simulated submission to save a local snapshot for the return check. In practice, the forwarder uses their usual submission channel.</p>';
-    if (S.role === "Forwarder") h += '<button class="btn" ' + (o.draft && o.draft.version === o.dataVersion ? 'onclick="recordSubmit()"' : "disabled") + ">Record simulated submission</button>" + (o.draft && o.draft.version === o.dataVersion ? "" : '<p class="muted" style="margin-top:8px">A draft of the current version is required first.</p>');
   } else {
     const sub = o.submissions[o.submissions.length - 1];
     h += '<div class="okbox">Submitted: ' + sub.t + " | Submitted version V" + sub.version + " | Quantity " + esc(sub.snapshot.qty) + " | Address: " + esc(sub.snapshot.addr) + "</div>";
     if (o.amendments.length) h += o.amendments.map(a => '<div class="warnbox">' + a.t + ": " + esc(a.text) + "</div>").join("");
-    if (!o.returnDoc) {
+    if (!currentSubmission(o) || !canDraft) {
+      h += '<p class="muted">' + "The prior submission snapshot is shown above. Record the current draft submission before checking its return." + "</p>";
+    } else if (!o.returnDoc) {
       h += '<p class="muted" style="margin-bottom:10px">Current status: <b>Waiting for the return document</b>. Submission is not completion; the return document must pass verification.</p>';
       if (S.role === "Forwarder") h += '<button class="btn" onclick="loadReturn(\'old\')">Load simulated B/L draft (return)</button>';
     } else {
@@ -711,7 +783,7 @@ function pageDraft(o) {
         if (S.role === "Forwarder") h += '<button class="btn" onclick="loadReturn(\'fixed\')">Load corrected return & verify</button>';
       } else if (o.returnCheck && o.returnCheck.ok) {
         h += '<div class="okbox" style="margin-top:10px">Return check passed: the return document matches the confirmed version.</div>';
-        if (o.completed) h += '<div class="okbox">✅ This order’s document flow is complete (document preparation and verification only, not cargo transport or delivery)。</div>';
+        if (verificationComplete(o)) h += '<div class="okbox">✅ This order’s document flow is complete (document preparation and verification only, not cargo transport or delivery)。</div>';
       }
     }
   }
@@ -726,14 +798,14 @@ function pagePlan(o) {
     + '<div class="card"><div class="k">Processed shipments</div><div class="v">' + used + ' shipments</div><div class="d">Counted once a draft is generated; re-checks of the same order are not counted again</div></div>'
     + '<div class="card"><div class="k">Remaining quota</div><div class="v">' + left + ' shipments</div><div class="d">Simulated usage this month</div></div>'
     + '<div class="card"><div class="k">Extra manual services</div><div class="v" style="font-size:14px">Quoted separately</div><div class="d">Manual review beyond the plan is quoted per case</div></div></div>';
-  h += '<p class="muted">The pricing hypothesis is based on time saved per shipment and the cost of correcting document errors. Billing rule: an order counts as 1 shipment once its first draft is generated; re-checks, re-exports and return verification within the same order are not counted again. All orders and usage on this page are simulated.</p></div>';
+  h += '<p class="muted">The pricing hypothesis is based on time saved per shipment and the cost of correcting document errors. Billing rule: an order counts as 1 shipment once its first draft is generated; re-checks, re-exports and return verification within the same order are not counted again. Pricing is hypothetical, orders and usage are simulated, and no charges are made. The forwarder pays for the plan; invited exporters confirm for free.</p></div>';
   h += '<div class="panel"><h3>Orders under this account (simulated)</h3><div class="tblwrap"><table><tr><th>Order No.</th><th>Name</th><th>Document version</th><th>Status</th><th></th></tr>'
-    + S.orders.map(x => "<tr><td>" + x.id + "</td><td>" + esc(x.name) + "</td><td>V" + x.dataVersion + "</td><td>" + (x.completed ? "Documents completed" : S.billed.includes(x.id) ? "Draft generated (counted)" : "In progress") + '</td><td><button class="btn ghost sm" data-id="' + x.id + '" onclick="switchOrder(this.dataset.id)">Open</button></td></tr>').join("")
+    + S.orders.map(x => "<tr><td>" + x.id + "</td><td>" + esc(x.name) + "</td><td>V" + x.dataVersion + "</td><td>" + ticketStatus(x) + '</td><td><button class="btn ghost sm" data-id="' + x.id + '" onclick="switchOrder(this.dataset.id)">Open</button></td></tr>').join("")
     + "</table></div></div>";
   return h;
 }
 
-/* ================= guided demo ================= */
+/* ================= workflow and quick guide ================= */
 const [, P_DOCS, P_CONFIRM, P_DRAFT] = PAGES;
 const [T_FWD, T_CLI] = ROLES;
 const TOUR_KEY = "yipiao-tour-v3-en";
@@ -744,9 +816,33 @@ let LANDING = true;
 try { if (new URLSearchParams(location.search).get("demo") === "1" || sessionStorage.getItem(LAND_KEY)) LANDING = false; } catch (e) {}
 
 function checkedNow(o) { return !!(o.precheck && o.precheck.version === o.dataVersion); }
-function keyDiffKeys(o) { return diffs(o).filter(r => r.key_field).map(r => r.key); }
+function keyDiffKeys(o) { return diffs(o).filter(r => r.key_field && !ignoredDiff(o, r.key)).map(r => r.key); }
 function draftCurrent(o) { return !!(o.draft && o.draft.version === o.dataVersion); }
-function canGenerateDraft(o) { return o.docs.length > 0 && checkedNow(o) && keyDiffKeys(o).length === 0; }
+function canGenerateDraft(o) {
+  return o.docs.length > 0 && checkedNow(o) && keyDiffKeys(o).length === 0 && unappliedKeys(o).length === 0;
+}
+function currentSubmission(o) {
+  const sub = o.submissions[o.submissions.length - 1];
+  return draftCurrent(o) && sub?.version === o.dataVersion && sub.draftRevision === o.draft.revision ? sub : null;
+}
+function verificationComplete(o) {
+  return !!(canGenerateDraft(o) && currentSubmission(o) && o.returnDoc && o.returnCheck?.ok && o.completed);
+}
+function ticketStatus(o) {
+  if (!o.docs.length) return "Documents needed";
+  if (!checkedNow(o)) return "Pre-check pending";
+  if (pendingConfirmKeys(o).length) return "Awaiting client confirmation";
+  if (!canGenerateDraft(o) || !currentSubmission(o)) return "Awaiting forwarder review";
+  if (!o.returnDoc) return "Submitted, awaiting return";
+  return verificationComplete(o) ? "Document verification complete" : "Return needs review";
+}
+function submitBlocker(o) {
+  if (!draftCurrent(o)) return "Generate a draft for the current version first.";
+  if (unappliedKeys(o).length) return "Apply the client confirmations and run the pre-check again.";
+  if (!canGenerateDraft(o)) return "Complete the current pre-check and resolve all key differences first.";
+  if (currentSubmission(o)) return "This draft already has a submission. Generate a new draft before submitting again.";
+  return "";
+}
 function unappliedKeys(o) {
   const si = o.docs.find(d => d.id === "si");
   if (!si) return [];
@@ -770,6 +866,11 @@ function tourPhase(o) {
 }
 function saveTour() { try { sessionStorage.setItem(TOUR_KEY, JSON.stringify(TOUR)); } catch (e) {} }
 
+function openForwarder() {
+  S.role = T_FWD;
+  save();
+  enterWorkbench();
+}
 function enterWorkbench() {
   LANDING = false;
   try { sessionStorage.setItem(LAND_KEY, "1"); } catch (e) {}
@@ -783,9 +884,8 @@ function showLanding() {
   render();
 }
 function startTour() {
-  const exists = S.orders.find(x => x.id === "YP-20261116-001");
-  if (exists) { const i = S.orders.indexOf(exists); S.orders[i] = caseOrder(); } else S.orders.unshift(caseOrder());
-  S.cur = "YP-20261116-001"; S.role = T_FWD; S.page = P_DOCS;
+  selectCase(true);
+  S.role = T_FWD; S.page = P_DOCS;
   TOUR = { active: true, hint: "The sample starts at V2. The old SI shows 120 cartons and No. 8." };
   saveTour(); save();
   enterWorkbench();
@@ -795,7 +895,7 @@ function tourClick(act) {
   TOUR.hint = "";
   if (act === "precheck") { S.role = T_FWD; S.page = P_DOCS; doPrecheck(); return; }
   if (act === "toClient") { setRole(T_CLI); return; }
-  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "Enter 100 cartons and choose the new address (No. 88). Click Confirm this item for each field."; save(); render(); scrollToPage(); return; }
+  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "Enter 100 cartons, select Meir 88 from the commercial invoice, and provide a reason for each confirmation."; save(); render(); scrollToPage(); return; }
   if (act === "toFwdDocs") { S.role = T_FWD; go(P_DOCS); return; }
   if (act === "apply") { S.role = T_FWD; S.page = P_DOCS; applyConfirmations(); return; }
   if (act === "genDraft") { S.role = T_FWD; S.page = P_DRAFT; genDraft(); return; }
@@ -826,7 +926,7 @@ function tourInfo(o) {
     if (!checkedNow(o)) { info.text = "The confirmations were applied to SI version V" + o.dataVersion + ". Re-check that the documents agree before generating a draft."; info.btns.push({ label: "Re-check (V" + o.dataVersion + ")", act: "precheck" }); }
     else { info.text = "V" + o.dataVersion + " passed the pre-check. Generate an SI draft for download and submission through your usual channel."; info.btns.push({ label: "③ Generate SI draft", act: "genDraft" }); }
   } else {
-    info.text = "SI draft V" + o.draft.version + " is ready to download. " + (o.returnCheck?.ok ? "The B/L return matches the submitted version." : "Record a simulated submission to reconcile the B/L return against its snapshot.");
+    info.text = "SI draft V" + o.draft.version + " is ready to download. " + (verificationComplete(o) ? "The B/L return matches the submitted version." : "Record a simulated submission to reconcile the B/L return against its snapshot.");
     info.btns.push({ label: "Download draft (Excel)", act: "export" });
     info.btns.push({ label: "Continue to submission and B/L return →", act: "return", ghost: true });
   }
@@ -838,14 +938,15 @@ function versionChain(o) {
   const confirmed = ["qty", "addr"].filter(k => confirmValid(o, k)).length;
   const pending = pendingConfirmKeys(o).length;
   const checked = checkedNow(o);
-  const retOk = o.returnCheck?.ok;
+  const returnChecked = currentSubmission(o) && o.returnCheck;
+  const retOk = returnChecked?.ok;
   const nodes = [
     { t: "Documents V" + o.dataVersion, d: o.docs.length ? o.docs.length + " documents loaded" : "Awaiting documents", cls: o.docs.length ? "done" : "now" },
     { t: "Forwarder pre-check", d: checked ? "Key discrepancies: " + keyDiffKeys(o).length : "Awaiting pre-check for current version", cls: checked ? "done" : "" },
     { t: "Customer confirmation", d: pending ? "Fields to confirm: " + pending : confirmed ? "Confirmed fields: " + confirmed + " (V" + o.dataVersion + ")" : applied ? "Applied confirmations from V" + (applied.v - 1) : "Confirm disputed fields only", cls: pending ? "now" : confirmed || applied ? "done" : "" },
     { t: "Revised documents", d: applied ? "Updated from confirmations to V" + applied.v : "Awaiting confirmations", cls: applied ? "done" : "" },
     { t: "SI draft", d: draftCurrent(o) ? "V" + o.draft.version + " available" : "Awaiting draft for current version", cls: draftCurrent(o) ? "done" : "" },
-    { t: "B/L return check", d: retOk ? "Matches submitted snapshot" : o.returnCheck ? "Differences flagged" : "Awaiting simulated return", cls: retOk ? "done" : "" }
+    { t: "B/L return check", d: retOk ? "Matches submitted snapshot" : returnChecked ? "Differences flagged" : "Awaiting simulated return", cls: retOk ? "done" : "" }
   ];
   return '<div class="vchain">' + nodes.map((n, i) => '<div class="vnode ' + n.cls + '"><div class="vt">' + n.t + '</div><div class="vd">' + n.d + '</div></div>' + (i < nodes.length - 1 ? '<div class="varrow">→</div>' : "")).join("") + "</div>";
 }
@@ -868,7 +969,7 @@ function renderVersionPanel() {
   const el = $("vcPanel"); if (!el) return;
   const o = O();
   el.innerHTML = '<div class="vc-head"><div><b>Shipment version history</b><span class="vc-sub">Confirmations are tied to the version reviewed</span></div>'
-    + '<button class="btn sm ghost" onclick="startTour()">▶ 30-second demo</button></div>' + versionChain(o);
+    + '<button class="btn sm ghost" onclick="startTour()">30-second quick guide</button></div>' + versionChain(o);
 }
 
 function renderLanding() {
@@ -892,10 +993,10 @@ function render() {
   $("cards").innerHTML =
     '<div class="card"><div class="k">Current order</div><div class="v" style="font-size:14px">' + esc(o.name) + '</div><div class="d">' + o.id + " · " + esc(o.from) + " → " + esc(o.to) + "</div></div>"
     + '<div class="card"><div class="k">Document version</div><div class="v">V' + o.dataVersion + '</div><div class="d">' + (o.draft ? "Draft V" + o.draft.version + " generated" : "No draft yet") + "</div></div>"
-    + '<div class="card"><div class="k">Blocking issues</div><div class="v">' + (o.completed ? "Completed" : bl.length + " item(s)") + '</div><div class="d">' + (o.completed ? "Return check passed" : "Key differences unresolved; cannot submit") + "</div></div>"
+    + '<div class="card"><div class="k">Ticket status</div><div class="v" style="font-size:16px">' + ticketStatus(o) + '</div><div class="d">' + (bl.length ? bl.length + " item(s) to handle" : "No blockers") + "</div></div>"
     + '<div class="card"><div class="k">Document deadline</div><div class="v" style="font-size:14px">' + esc(o.deadline) + '</div><div class="d">Booking No. ' + esc(o.bookingNo) + "</div></div>";
-  $("roleName").textContent = S.role + (S.role === "Forwarder" ? " (Senyu International Freight)" : " (Senyu Home · Exporter)");
-  $("roles").innerHTML = ROLES.map(r => '<button class="' + (S.role === r ? "on" : "") + '" data-r="' + r + '" onclick="setRole(this.dataset.r)">' + r + "</button>").join("") + '<button data-r="" onclick="resetAll()" style="border-color:#fca5a5;color:#b91c1c">Reset demo data</button>';
+  $("roleName").textContent = S.role;
+  $("roles").innerHTML = ROLES.map(r => '<button class="' + (S.role === r ? "on" : "") + '" data-r="' + r + '" onclick="setRole(this.dataset.r)">' + r + "</button>").join("") + '<button data-r="" onclick="resetAll()" style="border-color:#fca5a5;color:#b91c1c">Reset local data</button>';
   $("page").innerHTML = S.page === "Overview" ? pageOverview(o) : S.page === "Documents & Pre-check" ? pageDocs(o) : S.page === "Client Confirmation" ? pageConfirm(o) : S.page === "Draft & Return" ? pageDraft(o) : pagePlan(o);
   renderTourBar(); renderVersionPanel(); renderLanding();
   $("logBox").innerHTML = o.log.length ? o.log.map(l => '<div><span class="t">' + l.t + "</span>" + esc(l.text) + "</div>").join("") : '<div class="muted">No records yet.</div>';

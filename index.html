@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>一票通办 · 一票版本协同（海运单证演示）</title>
+<title>一票通办 · 货代单证准备工具</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6f9; color: #1f2937; }
@@ -102,11 +102,6 @@
   .lp-main { background: #f59e0b; color: #1f2937; font-weight: 700; font-size: 16px; padding: 12px 24px; }
   .lp-main:hover { background: #d97706; color: #fff; }
   .lp-cta .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
-  .lp-30 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px; }
-  .lp-s { background: rgba(255,255,255,.95); color: #1f2937; border-radius: 12px; padding: 14px 16px; }
-  .lp-s .n { font-size: 12px; color: #2563eb; font-weight: 700; margin-bottom: 4px; }
-  .lp-s b { display: block; font-size: 15px; margin-bottom: 6px; }
-  .lp-s span { font-size: 12.5px; color: #4b5563; line-height: 1.65; }
   .lp-foot { font-size: 12px; line-height: 1.7; color: #c7d2fe; border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; }
   .vc-panel { background: #fff; border: 1px solid #dbeafe; border-left: 4px solid #2563eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
   .vc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
@@ -133,7 +128,6 @@
   .tb-btns .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
   @media (max-width: 860px) {
     .lp-title { font-size: 32px; }
-    .lp-30 { grid-template-columns: 1fr; }
     .lp-arrow, .varrow { display: none; }
   }
   #page, #returnPanel { scroll-margin-top: 170px; }
@@ -143,7 +137,7 @@
 <div id="landing" class="landing">
   <div class="lp">
     <div class="lp-top"><span class="lp-brand">一票通办 <small>FREIGHT FORWARDER DOCUMENTS</small></span><a href="./index-en.html">English</a></div>
-    <h1 class="lp-title">货代单证工具</h1>
+    <h1 class="lp-title">货代单证准备工具</h1>
     <p class="lp-lead">围绕同一票货，货代先预检三份单证、把差异定位到字段；出口企业只确认有争议的几项，确认绑定具体版本；货代据此生成可下载、可沿原渠道继续办理的新版装运指示草稿；船公司返回的提单草稿再与已提交版本对账。</p>
     <div class="lp-flow">
       <div class="lp-node"><b>装箱单 · 发票 · 装运指示</b><span>客户提供的多份资料</span></div>
@@ -157,22 +151,20 @@
       <div class="lp-node"><b>提单回件核对</b><span>与提交版本对账</span></div>
     </div>
     <div class="lp-cta">
-      <button class="btn lp-main" onclick="startTour()">▶ 开始 30 秒演示</button>
-      <button class="btn ghost" onclick="enterWorkbench()">进入工作台（自由操作）</button>
+      <button class="btn lp-main" onclick="openForwarder()">进入货代工作台</button>
+      <button class="btn " onclick="enterWorkbench(); loadCase(true)">载入案例</button>
+      <button class="btn " onclick="openForwarder(); openNew()">新建空白货单</button>
+      <button class="btn ghost" onclick="openJoin()">邀请码加入</button>
+      <button class="btn ghost" onclick="startTour()">30 秒快速指引</button>
     </div>
-    <div class="lp-30">
-      <div class="lp-s"><div class="n">① 约 10 秒</div><b>货代预检</b><span>装箱单/发票 100 箱、地址 88 号；旧装运指示 120 箱、8 号 → 标出 2 项关键差异</span></div>
-      <div class="lp-s"><div class="n">② 约 10 秒</div><b>客户只确认争议项</b><span>切换到出口企业视角，逐项确认 100 箱与 88 号，确认绑定版本</span></div>
-      <div class="lp-s"><div class="n">③ 约 10 秒</div><b>看见新版草稿</b><span>货代按确认更新至 V3 → 复检 → 导出 Excel 草稿 → 核对模拟提单回件</span></div>
-    </div>
-    <div class="lp-foot">演示说明：内置示例字段，样例航线为安特卫普 → 上海，属境外发货方至中国收货方的单证协同示例，不是中国出口业务实测。数据保存在本机浏览器，角色切换用于一人演示双方，不支持跨设备真实协作。提交仅在本机记录，提单回件使用内置样例。</div>
+    <div class="lp-foot">用于货代单证准备与核对。内置上海 → 安特卫普整柜家具出口单证案例。货单及提交记录保存在本机浏览器，邀请码仅在本机浏览器内有效，提单回件为模拟数据。工具不接入船公司接口或支付服务。</div>
   </div>
 </div>
 <div class="app" id="appRoot">
   <aside class="side">
     <div class="brand">一票通办<small>FREIGHT FORWARDER DOCUMENTS</small></div>
     <div class="nav" id="nav"></div>
-    <div class="note"><b>一票版本协同</b>：货代预检 → 客户只确认争议项 → 导出新版草稿 → 提单回件核对。角色切换和邀请码仅在本机浏览器内使用。</div>
+    <div class="note"><b>货代单证准备工具</b>：货代预检 → 客户只确认争议项 → 导出新版草稿 → 提单回件核对。角色切换和邀请码仅在本机浏览器内使用。</div>
   </aside>
   <main class="main">
     <div class="headbar">
@@ -182,9 +174,9 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn ghost" onclick="showLanding()">← 首页</button>
-        <button class="btn ghost" onclick="startTour()">▶ 30 秒演示</button>
+        <button class="btn ghost" onclick="startTour()">30 秒快速指引</button>
         <button class="btn ghost" onclick="openJoin()">邀请码加入</button>
-        <button class="btn ghost" onclick="openNew()">＋ 新建货单</button>
+        <button class="btn ghost" onclick="openNew()">新建空白货单</button>
         <button class="btn ghost" onclick="loadCase(true)">载入案例</button>
       <a class="btn ghost" href="./index-en.html" style="text-decoration:none">English</a>
       </div>
@@ -278,35 +270,44 @@ const FIELDS = [
   { key: "addr", label: "收货人地址", key_field: true },
   { key: "marks", label: "唛头", key_field: false }
 ];
-const ADDR_NEW = "上海市浦东新区临港大道 88 号";
-const ADDR_OLD = "上海市浦东新区临港大道 8 号";
+const ADDR_NEW = "Meir 88, 2000 Antwerp, Belgium";
+const ADDR_OLD = "Meir 8, 2000 Antwerp, Belgium";
 const LS_KEY = "yipiao-v2";
 
 function sampleDocs() {
   return [
     { id: "pl", name: "装箱单 Packing List.pdf", src: "出口企业上传", fields: {
-      qty: { on: true, v: "100 箱" }, weight: { on: true, v: "2,000 千克" }, addr: { on: false, v: "" }, marks: { on: true, v: "YP-SH-100" } } },
+      qty: { on: true, v: "100 箱" }, weight: { on: true, v: "2,000 千克" }, addr: { on: false, v: "" }, marks: { on: true, v: "YP-ANR-100" } } },
     { id: "ci", name: "商业发票 Commercial Invoice.pdf", src: "出口企业上传", fields: {
       qty: { on: true, v: "100 箱" }, weight: { on: false, v: "" }, addr: { on: true, v: ADDR_NEW }, marks: { on: false, v: "" } } },
     { id: "si", name: "装运指示草稿 Shipping Instruction（待更新）", src: "货代根据旧资料整理", fields: {
-      qty: { on: true, v: "120 箱" }, weight: { on: true, v: "2,000 千克" }, addr: { on: true, v: ADDR_OLD }, marks: { on: true, v: "YP-SH-10?", uncertain: true } } }
+      qty: { on: true, v: "120 箱" }, weight: { on: true, v: "2,000 千克" }, addr: { on: true, v: ADDR_OLD }, marks: { on: true, v: "YP-ANR-10?", uncertain: true } } }
   ];
 }
 function caseOrder() {
   return {
-    id: "YP-20261116-001", name: "桌椅出口 · 安特卫普-上海", from: "安特卫普（Antwerp）", to: "上海（Shanghai）",
-    cargo: "桌椅 / Tables and chairs", bookingNo: "OL-ANR-20261120-001", shipper: "Antwerp Trading BV",
-    consignee: "Nord Living（上海）", deadline: "2026-11-19 18:00", invite: "YP16A2B8",
+    id: "YP-20261116-001", name: "桌椅出口 · 上海-安特卫普", from: "上海（Shanghai）", to: "安特卫普（Antwerp）",
+    cargo: "桌椅 / Tables and chairs", bookingNo: "OL-SHA-20261120-001", shipper: "上海甬通家具有限公司",
+    consignee: "Nord Living BV", deadline: "2026-11-19 18:00", invite: "YP16A2B8",
     dataVersion: 2, docs: sampleDocs(), precheck: null, confirmations: {}, confirmRequested: false,
     draft: null, submissions: [], amendments: [], returnDoc: null, returnCheck: null, completed: false,
     msgs: [], log: [{ t: "11/16 09:12", text: "货代创建货单并导入 3 份示例资料（装箱单、商业发票、装运指示草稿）" }],
     history: [{ v: 2, t: "11/16 09:12", text: "当前资料版本 V2：装运指示沿用旧地址与旧件数，待预检核对" }]
   };
 }
+function newInviteCode() {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let code;
+  do {
+    code = "YP";
+    for (let i = 0; i < 6; i++) code += alphabet[Math.floor(Math.random() * alphabet.length)];
+  } while (code === "YP16A2B8" || S.orders.some(order => order.invite === code));
+  return code;
+}
 function blankOrder(id, f) {
   return {
     id: id, name: f.name, from: f.from, to: f.to, cargo: f.cargo, bookingNo: f.bookingNo || "待订舱后补充",
-    shipper: f.shipper || "", consignee: f.consignee || "", deadline: f.deadline || "未设置", invite: "YP" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+    shipper: f.shipper || "", consignee: f.consignee || "", deadline: f.deadline || "未设置", invite: newInviteCode(),
     dataVersion: 1, docs: [], precheck: null, confirmations: {}, confirmRequested: false,
     draft: null, submissions: [], amendments: [], returnDoc: null, returnCheck: null, completed: false,
     msgs: [], log: [{ t: nowStr(), text: "货代新建空白货单（未导入任何资料）" }],
@@ -320,6 +321,14 @@ function freshState() {
 let S;
 try { S = JSON.parse(localStorage.getItem(LS_KEY)) || freshState(); } catch (e) { S = freshState(); }
 if (!S.orders || !S.orders.length) S = freshState();
+if (!ROLES.includes(S.role)) S.role = S.role === "Exporter" ? ROLES[1] : ROLES[0];
+if (!PAGES.includes(S.page)) {
+  const otherPages = ["Overview", "Documents & Pre-check", "Client Confirmation", "Draft & Return", "Plan & Usage"];
+  S.page = PAGES[otherPages.indexOf(S.page)] || PAGES[0];
+}
+for (const order of S.orders) {
+  if (!/^YP[A-Z0-9]{6}$/.test(order.invite)) order.invite = newInviteCode();
+}
 function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
 function O() { return S.orders.find(x => x.id === S.cur) || S.orders[0]; }
 function log(text) { O().log.unshift({ t: nowStr(), text: text }); }
@@ -347,46 +356,49 @@ function diffs(order) {
 }
 function confirmValid(order, key) {
   const c = order.confirmations[key];
-  return !!(c && c.status === "有效" && c.dataVersion === order.dataVersion);
+  return !!(c && ["有效", "Valid"].includes(c.status) && c.dataVersion === order.dataVersion);
 }
-function pendingConfirmKeys(order) {
-  return diffs(order).filter(r => r.key_field && !confirmValid(order, r.key)).map(r => r.key);
+function ignoredDiff(o, key) {
+  const record = o.confirmations[key];
+  return record?.status === "ignored" && record.dataVersion === o.dataVersion && !!record.basis?.trim();
+}
+function pendingConfirmKeys(o) {
+  return keyDiffKeys(o).filter(key => !confirmValid(o, key));
 }
 function blockers(order) {
   const b = [];
   if (!order.docs.length) b.push({ text: "尚未导入资料，无法开始处理。", page: "资料与预检", act: "去导入资料" });
   else if (!order.precheck || order.precheck.version !== order.dataVersion) b.push({ text: "当前版本 V" + order.dataVersion + " 尚未运行预检。", page: "资料与预检", act: "去运行预检" });
   else {
-    diffs(order).forEach(r => {
+    diffs(order).filter(r => !ignoredDiff(order, r.key)).forEach(r => {
       if (r.key_field && !confirmValid(order, r.key)) b.push({ text: "关键差异未解决：「" + r.label + "」各资料不一致，且尚无绑定当前版本的有效确认。", page: "客户确认", act: "去处理确认" });
-      else if (r.key_field && confirmValid(order, r.key)) b.push({ text: "「" + r.label + "」客户已确认，但装运指示尚未按确认结果更新。", page: "资料与预检", act: "去更新资料" });
+      else if (r.key_field) b.push({ text: "「" + r.label + "」仍存在差异，请应用确认结果或复核原文。", page: P_DOCS, act: "去复核资料" });
       else b.push({ text: "「" + r.label + "」存在不一致（非关键字段），请在草稿中留意。", page: "资料与预检", act: "去查看" });
     });
   }
   if (b.length === 0) {
-    if (!order.draft || order.draft.version !== order.dataVersion) b.push({ text: "资料已一致，尚未生成当前版本的草稿。", page: "草稿与回件", act: "去生成草稿" });
-    else if (!order.submissions.length) b.push({ text: "草稿已生成，尚未记录提交。", page: "草稿与回件", act: "去记录提交" });
+    if (!draftCurrent(order)) b.push({ text: "请生成当前版本的草稿。", page: P_DRAFT, act: "去生成草稿" });
+    else if (!currentSubmission(order)) b.push({ text: "草稿已生成，尚未记录提交。", page: "草稿与回件", act: "去记录提交" });
     else if (!order.returnDoc) b.push({ text: "已提交，正在等待回件。", page: "草稿与回件", act: "去载入回件" });
-    else if (order.returnCheck && !order.returnCheck.ok) b.push({ text: "回件与已确认版本不一致，需要继续处理。", page: "草稿与回件", act: "去核对回件" });
+    else if (!verificationComplete(order)) b.push({ text: "回件与提交快照不一致，需要继续处理。", page: "草稿与回件", act: "去核对回件" });
   }
   return b;
 }
 function progressSteps(order) {
   const hasDocs = order.docs.length > 0;
   const checked = !!(order.precheck && order.precheck.version === order.dataVersion);
-  const noDiff = checked && diffs(order).filter(r => r.key_field).length === 0;
-  const confirmed = checked && diffs(order).length >= 0 && pendingConfirmKeys(order).length === 0 && diffs(order).some(r => r.key_field);
+  const confirmed = checked && pendingConfirmKeys(order).length === 0;
   const drafted = !!(order.draft && order.draft.version === order.dataVersion);
-  const submitted = order.submissions.length > 0;
+  const submitted = !!currentSubmission(order);
   const returned = !!order.returnDoc;
-  const done = order.completed;
+  const done = verificationComplete(order);
   const raw = [
     { label: "导入资料", done: hasDocs },
     { label: "运行预检", done: checked },
-    { label: "客户确认", done: noDiff || confirmed },
+    { label: "客户确认", done: confirmed },
     { label: "生成草稿", done: drafted },
     { label: "提交", done: submitted },
-    { label: "回件核对", done: returned && order.returnCheck && order.returnCheck.ok },
+    { label: "回件核对", done: submitted && returned && order.returnCheck?.ok },
     { label: "完成", done: done }
   ];
   let curSet = false;
@@ -422,8 +434,8 @@ function doPrecheck() {
 }
 function importSample() {
   const o = O(); o.docs = sampleDocs(); o.dataVersion++; o.precheck = null;
-  hist("导入演示资料包（3 份示例资料），资料版本升至 V" + o.dataVersion);
-  log("货代导入演示资料包（示例字段，不代表任意文件识别能力）");
+  hist("导入示例资料包（3 份示例资料），资料版本升至 V" + o.dataVersion);
+  log("货代导入示例资料包（内置字段）");
   save(); render(); toast("已导入 3 份示例资料");
 }
 function editSiField(key, val) {
@@ -431,31 +443,51 @@ function editSiField(key, val) {
   const old = si.fields[key].v;
   if (old === val) return;
   si.fields[key].v = val; si.fields[key].uncertain = false;
+  const wasConfirmed = confirmValid(o, key);
   o.dataVersion++; o.precheck = null;
   const c = o.confirmations[key];
-  if (c && c.status === "有效" && c.value !== val) { c.status = "已失效"; log("货代修改装运指示「" + FIELDS.find(f => f.key === key).label + "」，该字段原客户确认已失效，需重新确认"); }
-  if (o.submissions.length && !o.completed) { o.amendments.push({ t: nowStr(), text: "已提交后修改「" + FIELDS.find(f => f.key === key).label + "」：" + old + " → " + val + "（原提交记录保留，新增修改事项）" }); log("已提交资料发生修改，已新增修改事项，原提交记录保留"); }
+  if (wasConfirmed && c.value !== val) { c.status = "已失效"; log("货代修改装运指示「" + FIELDS.find(f => f.key === key).label + "」，该字段原客户确认已失效，需重新确认"); }
+  if (o.submissions.length) { o.amendments.push({ t: nowStr(), text: "已提交后修改「" + FIELDS.find(f => f.key === key).label + "」：" + old + " → " + val + "（原提交记录保留，新增修改事项）" }); log("已提交资料发生修改，已新增修改事项，原提交记录保留"); }
   hist("装运指示「" + FIELDS.find(f => f.key === key).label + "」由 " + old + " 改为 " + val + "，资料版本升至 V" + o.dataVersion);
   log("货代更新装运指示「" + FIELDS.find(f => f.key === key).label + "」：" + old + " → " + val);
   save(); render(); toast("已更新，资料版本升至 V" + o.dataVersion + "，请重新运行预检");
 }
 function saveSi(btn) { const inp = btn.parentElement.querySelector("input"); editSiField(btn.dataset.k, inp.value.trim()); }
 function sendConfirmRequest() {
-  const o = O(); o.confirmRequested = true;
-  log("货代向出口企业发送确认请求（邀请码 " + o.invite + "），待确认 " + pendingConfirmKeys(o).length + " 项");
-  save(); render(); toast("确认请求已发送：客户凭邀请码进入本票确认页");
+  const o = O(); o.confirmRequested = o.dataVersion;
+  log("货代在本机发起确认请求（邀请码 " + o.invite + "），待确认 " + pendingConfirmKeys(o).length + " 项");
+  save(); render(); toast("已发起确认请求。客户可在本机浏览器凭邀请码进入本票确认页。");
+}
+function ignoreDiff(btn) {
+  const o = O();
+  const key = btn.dataset.k;
+  if (S.role !== "货代" || !pendingConfirmKeys(o).includes(key)) return;
+  const basis = btn.parentElement.querySelector("input").value.trim();
+  if (!basis) { toast("请填写忽略理由"); return; }
+  o.confirmations[key] = { basis, by: "货代", at: nowStr(), dataVersion: o.dataVersion, status: "ignored" };
+  log("货代在 V" + o.dataVersion + " · " + FIELDS.find(f => f.key === key).label + " · " + basis);
+  save(); render(); toast("已记录忽略理由，原文取值保持不变");
+}
+function quantityUnit(o) {
+  const source = o.docs.find(d => d.id === "pl")?.fields.qty.v;
+  return source?.match(/^\d+(.*)$/)?.[1] || " 箱";
 }
 function clientConfirm(key) {
   const o = O();
+  if (S.role !== "出口企业" || !pendingConfirmKeys(o).includes(key)) return;
   let value = "", basis = "";
-  if (key === "qty") { value = ($("cf_qty") ? $("cf_qty").value.trim() : ""); basis = $("cf_qty_basis") ? $("cf_qty_basis").value.trim() : ""; if (!value) { toast("请先填写最终件数"); return; } value = value + " 箱"; }
+  if (key === "qty") { value = ($("cf_qty") ? $("cf_qty").value.trim() : ""); basis = $("cf_qty_basis") ? $("cf_qty_basis").value.trim() : ""; if (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) { toast("请填写有效的正整数件数"); return; } value += quantityUnit(o); }
   if (key === "addr") { const r = document.querySelector("input[name=cf_addr]:checked"); if (!r) { toast("请先选择本票使用的收货人地址"); return; } value = r.value; basis = $("cf_addr_basis") ? $("cf_addr_basis").value.trim() : ""; }
-  o.confirmations[key] = { value: value, basis: basis || "（未填写依据）", by: "出口企业", at: nowStr(), dataVersion: o.dataVersion, status: "有效" };
+  if (!basis) { toast("请填写确认依据"); return; }
+  const attachment = $("cf_attachment_" + key)?.files[0]?.name || "";
+  o.confirmations[key] = { value, basis, attachment, by: "出口企业", at: nowStr(), dataVersion: o.dataVersion, status: "有效" };
   log("出口企业确认「" + FIELDS.find(f => f.key === key).label + "」= " + value + "（绑定资料版本 V" + o.dataVersion + "）");
-  save(); render(); toast("已确认并绑定当前版本，货代切回即可看到结果");
+  save(); render(); toast("确认已绑定当前资料版本，结果可在货代工作台查看。");
 }
 function applyConfirmations() {
-  const o = O(); const si = o.docs.find(d => d.id === "si"); if (!si) return;
+  const o = O();
+  if (S.role !== T_FWD || pendingConfirmKeys(o).length) return;
+  const si = o.docs.find(d => d.id === "si"); if (!si) return;
   const changed = unappliedKeys(o).map(k => {
     si.fields[k].v = o.confirmations[k].value;
     return FIELDS.find(f => f.key === k).label;
@@ -470,25 +502,31 @@ function genDraft() {
   const o = O();
   if (!canGenerateDraft(o)) return;
   const ef = effectiveFields(o);
-  o.draft = { version: o.dataVersion, at: nowStr(), fields: ef };
+  o.draft = { version: o.dataVersion, revision: o.submissions.length + 1, at: nowStr(), fields: ef, reviewNotes: draftReviewNotes(o) };
   if (!S.billed.includes(o.id)) S.billed.push(o.id);
   log("生成装运指示草稿（基于资料版本 V" + o.dataVersion + "），本票计入套餐用量（同票重检、重导出不重复扣票）");
   save(); render(); toast("草稿已生成，可下载 Excel");
 }
+function draftReviewNotes(o) {
+  const unc = o.precheck.rows.filter(r => r.status === "unc").map(r => r.label + "识别不确定，请人工核对原文");
+  const na = o.precheck.rows.filter(r => r.status === "na").map(r => r.label + "未参与跨文件检查");
+  const differences = diffs(o).map(r => ignoredDiff(o, r.key)
+    ? r.label + "已忽略：" + o.confirmations[r.key].basis
+    : r.label + "存在跨文件差异");
+  return unc.concat(na, differences);
+}
 function draftRows(o) {
   const d = o.draft; const ef = d.fields;
-  const unc = o.precheck ? o.precheck.rows.filter(r => r.status === "unc").map(r => r.label + "识别不确定，请人工核对原文") : [];
-  const na = o.precheck ? o.precheck.rows.filter(r => r.status === "na").map(r => r.label + "未参与跨文件检查") : [];
-  const hints = unc.concat(na);
+  const hints = d.reviewNotes ?? (draftCurrent(o) && checkedNow(o) ? draftReviewNotes(o) : []);
   return [
-    ["装运指示草稿（演示）", ""],
+    ["装运指示草稿", ""],
     ["货单号", o.id], ["订舱号", o.bookingNo],
     ["发货人", o.shipper], ["收货人", o.consignee], ["收货人地址", ef.addr],
     ["起运地", o.from], ["目的地", o.to],
     ["货物名称", o.cargo], ["件数", ef.qty], ["毛重", ef.weight], ["唛头", ef.marks],
     ["资料版本", "V" + d.version], ["生成时间", d.at],
-    ["待复核提示", hints.length ? hints.join("；") : "无（关键字段已跨文件核对一致）"],
-    ["说明", "本草稿由一票通办根据已确认字段生成，为演示文件，不代表船公司正式单证。"]
+    ["待复核提示", hints.length ? hints.join("；") : "—"],
+    ["说明", "此草稿供货代通过原有渠道办理装运指示。"]
   ];
 }
 function exportDraft() {
@@ -499,21 +537,24 @@ function exportDraft() {
 }
 function recordSubmit() {
   const o = O();
-  o.submissions.push({ t: nowStr(), version: o.draft.version, snapshot: Object.assign({}, o.draft.fields) });
-  o.returnDoc = null; o.returnCheck = null;
+  const reason = submitBlocker(o);
+  if (reason) { toast(reason); return; }
+  o.submissions.push({ t: nowStr(), version: o.draft.version, draftRevision: o.draft.revision, snapshot: Object.assign({}, o.draft.fields) });
+  o.returnDoc = null; o.returnCheck = null; o.completed = false;
   log("货代记录模拟提交：已保存 V" + o.draft.version + " 草稿快照，等待核对模拟回件");
   save(); render(); toast("已记录提交，等待回件");
 }
 function loadReturn(kind) {
-  const o = O(); const sub = o.submissions[o.submissions.length - 1]; if (!sub) return;
+  const o = O(); const sub = currentSubmission(o); if (!sub || !canGenerateDraft(o)) return;
   const snap = sub.snapshot;
-  if (kind === "old") o.returnDoc = { kind: "模拟提单草稿（回件）", at: nowStr(), fields: { qty: snap.qty, weight: snap.weight, addr: ADDR_OLD, marks: snap.marks } };
+  if (kind === "old") o.returnDoc = { kind: "模拟提单草稿（回件）", at: nowStr(), fields: { qty: snap.qty, weight: snap.weight, addr: snap.addr === ADDR_OLD ? ADDR_NEW : ADDR_OLD, marks: snap.marks } };
   else o.returnDoc = { kind: "修正后提单草稿（回件）", at: nowStr(), fields: { qty: snap.qty, weight: snap.weight, addr: snap.addr, marks: snap.marks } };
   const mism = [];
   ["qty", "weight", "addr", "marks"].forEach(k => { if (o.returnDoc.fields[k] !== snap[k]) mism.push({ key: k, label: FIELDS.find(f => f.key === k).label, submitted: snap[k], returned: o.returnDoc.fields[k] }); });
   o.returnCheck = { ok: mism.length === 0, mism: mism, at: nowStr() };
   log("载入回件「" + o.returnDoc.kind + "」并核对：" + (mism.length ? mism.length + " 项与已提交版本不一致" : "与已提交版本一致"));
-  if (o.returnCheck.ok && o.amendments.length === 0) { o.completed = true; log("回件核对通过，本票资料流程完成（指单证准备与核对完成，不代表货物运输或交付完成）"); }
+  o.completed = o.returnCheck.ok;
+  if (o.completed) { log("回件核对通过，本票资料流程完成（指单证准备与核对完成，不代表货物运输或交付完成）"); }
   save(); render();
 }
 function postMsg() {
@@ -522,22 +563,29 @@ function postMsg() {
   log(S.role + "留言一条（沟通记录，不作为业务确认依据）");
   save(); render();
 }
+function selectCase(refresh) {
+  const id = "YP-20261116-001";
+  const index = S.orders.findIndex(o => o.id === id);
+  if (index === -1) S.orders.unshift(caseOrder());
+  else if (refresh) S.orders[index] = caseOrder();
+  S.cur = id;
+}
 function loadCase(manual) {
-  const exists = S.orders.find(x => x.id === "YP-20261116-001");
-  if (!exists) S.orders.unshift(caseOrder());
-  S.cur = "YP-20261116-001";
-  if (manual) log("载入演示案例货单");
-  save(); render(); if (manual) toast("已载入案例：安特卫普 → 上海，100 箱桌椅");
+  selectCase(manual);
+  if (manual) { S.role = T_FWD; S.page = P_DOCS; }
+  if (manual) log("载入案例货单");
+  save(); render(); if (manual) toast("已载入案例：上海 → 安特卫普，100 箱桌椅");
 }
 function resetAll() {
-  $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>重置演示数据？</h3><p class="muted" style="margin-bottom:16px">将清除本机浏览器内全部货单与记录，恢复为初始案例。</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="doReset()">确认重置</button></div></div></div>';
+  $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>重置本机数据？</h3><p class="muted" style="margin-bottom:16px">将清除本机浏览器内全部货单与记录，恢复为初始案例。</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="doReset()">确认重置</button></div></div></div>';
 }
 function doReset() { localStorage.removeItem(LS_KEY); S = freshState(); save(); closeModal(); render(); toast("已重置为初始案例"); }
 function openNew() {
   $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>新建货单（空白）</h3>'
-    + '<div class="fld"><label>货单名称</label><input type="text" id="nf_name" placeholder="如：布料出口 · 鹿特丹-上海"></div>'
-    + '<div class="grid2"><div class="fld"><label>起运地</label><input type="text" id="nf_from"></div><div class="fld"><label>目的地</label><input type="text" id="nf_to"></div></div>'
+    + '<div class="fld"><label>货单名称</label><input type="text" id="nf_name" placeholder="如：布料出口 · 上海-鹿特丹"></div>'
+    + '<div class="grid2"><div class="fld"><label>起运地</label><input type="text" id="nf_from" placeholder="如：上海"></div><div class="fld"><label>目的地</label><input type="text" id="nf_to" placeholder="如：鹿特丹"></div></div>'
     + '<div class="fld"><label>货物</label><input type="text" id="nf_cargo" placeholder="如：布料 / Fabrics"></div>'
+    + '<div class="grid2"><div class="fld"><label>发货人</label><input type="text" id="nf_shipper" placeholder="如：上海甬通家具有限公司"></div><div class="fld"><label>订舱号</label><input type="text" id="nf_booking" placeholder="OL-SHA-20261120-001"></div></div>'
     + '<div class="grid2"><div class="fld"><label>收货人</label><input type="text" id="nf_consignee"></div><div class="fld"><label>资料截止时间</label><input type="text" id="nf_deadline" placeholder="如：2026-11-25 18:00"></div></div>'
     + '<p class="muted" style="margin-bottom:14px">空白货单不继承案例的示例文件，资料需另行导入。</p>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="doNew()">创建货单</button></div></div></div>';
@@ -545,23 +593,25 @@ function openNew() {
 function doNew() {
   const name = $("nf_name").value.trim(); if (!name) { toast("请填写货单名称"); return; }
   const id = "YP-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(100 + Math.random() * 900);
-  const o = blankOrder(id, { name: name, from: $("nf_from").value.trim() || "—", to: $("nf_to").value.trim() || "—", cargo: $("nf_cargo").value.trim() || "—", consignee: $("nf_consignee").value.trim(), deadline: $("nf_deadline").value.trim() || "未设置", shipper: "", bookingNo: "" });
+  const o = blankOrder(id, { name: name, from: $("nf_from").value.trim() || "—", to: $("nf_to").value.trim() || "—", cargo: $("nf_cargo").value.trim() || "—", consignee: $("nf_consignee").value.trim(), deadline: $("nf_deadline").value.trim() || "未设置", shipper: $("nf_shipper").value.trim(), bookingNo: $("nf_booking").value.trim() });
   S.orders.push(o); S.cur = id; S.role = "货代"; S.page = "一票总览";
   closeModal(); save(); render(); toast("已新建空白货单 " + id);
 }
 function openJoin() {
   $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>邀请码加入</h3>'
-    + '<div class="fld"><label>输入货单邀请码（8 位）</label><input type="text" id="jf_code" placeholder="如：YP16A2B8" maxlength="8" style="text-transform:uppercase"></div>'
-    + '<p class="muted" style="margin-bottom:14px">校验通过后将以「出口企业」入口打开该货单的确认页。目前为本地演示，邀请码仅在本机浏览器内有效，不支持跨设备真实协作。</p>'
+    + '<div class="fld"><label>输入货单邀请码（8 位）</label><input type="text" id="jf_code" placeholder="如：YP16A2B8" style="text-transform:uppercase"></div>'
+    + '<p class="muted" style="margin-bottom:14px">校验通过后将以「出口企业」入口打开该货单的确认页。邀请码仅在保存该货单的浏览器内有效。</p>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="doJoin()">进入确认页</button></div></div></div>';
 }
 function doJoin() {
   const code = $("jf_code").value.trim().toUpperCase();
+  if (!code) { toast("请输入邀请码"); return; }
+  if (!/^YP[A-Z0-9]{6}$/.test(code)) { toast("邀请码须为 8 位：YP 加 6 位字母或数字"); return; }
   const o = S.orders.find(x => x.invite === code);
   if (!o) { toast("邀请码无效：未找到对应货单"); return; }
   S.cur = o.id; S.role = "出口企业"; S.page = "客户确认";
   o.log.unshift({ t: nowStr(), text: "出口企业凭邀请码进入本票确认页" });
-  closeModal(); save(); render(); toast("已进入货单 " + o.id + " 的确认页");
+  closeModal(); save(); enterWorkbench(); toast("已进入货单 " + o.id + " 的确认页");
 }
 </script>
 <script>
@@ -571,10 +621,10 @@ function pageOverview(o) {
   const steps = progressSteps(o).map(s => '<div class="step' + (s.done ? " done" : s.now ? " now" : "") + '">' + (s.done ? "✓ " : "") + s.label + "</div>").join("");
   let h = '<div class="panel"><h3>资料处理进度<span class="tag">本票「完成」指单证准备与核对完成，不代表运输或交付完成</span></h3><div class="steps">' + steps + "</div></div>";
   h += '<div class="panel"><h3>阻塞问题与下一步</h3>';
-  if (o.completed) h += '<div class="okbox">本票资料流程已完成：回件与已确认版本一致，草稿、提交与回件记录均已留档。</div>';
+  if (verificationComplete(o)) h += '<div class="okbox">本票资料流程已完成：回件与提交快照一致，草稿、提交与回件记录均已留档。</div>';
   else if (bl.length) bl.forEach((b, i) => { h += '<div class="blocker">' + esc(b.text) + (i === 0 && S.role === "货代" ? ' <button class="btn sm" style="margin-left:8px" data-p="' + b.page + '" onclick="go(this.dataset.p)">' + b.act + '</button>' : "") + "</div>"; });
   else h += '<div class="okbox">当前无阻塞问题。</div>';
-  if (S.role === "货代") h += '<p class="muted">本票邀请码：<b>' + o.invite + '</b>（客户凭此码进入确认页；本地演示，不支持跨设备真实协作）</p>';
+  if (S.role === "货代") h += '<p class="muted">本票邀请码：<b>' + o.invite + '</b>（客户在本机浏览器内凭此码进入确认页）</p>';
   h += "</div>";
   h += '<div class="panel"><h3>货单信息</h3><div class="tblwrap"><table><tr><th style="width:110px">货单号</th><td>' + o.id + '</td><th style="width:110px">订舱号</th><td>' + esc(o.bookingNo) + '</td></tr>'
     + '<tr><th>路线</th><td>' + esc(o.from) + " → " + esc(o.to) + '</td><th>资料截止</th><td>' + esc(o.deadline) + '</td></tr>'
@@ -591,7 +641,7 @@ function statusPill(st) {
 function pageDocs(o) {
   let h = "";
   if (!o.docs.length) {
-    h += '<div class="panel"><h3>资料与预检</h3><p class="muted" style="margin-bottom:12px">本货单尚未导入任何资料。空白货单不继承案例文件；可导入演示资料包体验预检（示例字段，不代表任意文件识别能力）。</p><button class="btn" onclick="importSample()">导入演示资料包（3 份示例资料）</button></div>';
+    h += '<div class="panel"><h3>资料与预检</h3><p class="muted" style="margin-bottom:12px">本货单尚无资料。可导入示例资料包运行预检（内置字段）。</p><button class="btn" onclick="importSample()">导入示例资料包（3 份示例资料）</button></div>';
     return h;
   }
   h += '<div class="panel"><h3>文件列表与提取字段<span class="tag">示例字段，不代表任意文件识别能力</span></h3>';
@@ -609,23 +659,32 @@ function pageDocs(o) {
     });
     h += "</table></div></div>";
   });
-  h += '<p class="muted">三份资料各自独立：同一字段在不同文件中的值来自各自原文，不再共用同一个写死结果。装运指示的件数、地址可由货代直接修改；修改后资料升版本、需重新预检，已绑定的客户确认若与新值不一致将自动失效。</p></div>';
-  h += '<div class="panel"><h3>预检结果<span class="tag">数据变化，结果跟着变化</span></h3>';
+  h += '<p class="muted">装运指示的件数和地址可由货代修订。修改后资料升版，需重新预检，原客户确认仍绑定原资料版本。</p></div>';
+  h += '<div class="panel"><h3>预检结果<span class="tag">按当前资料版本</span></h3>';
   if (S.role === "货代") h += '<button class="btn" onclick="doPrecheck()">对当前版本 V' + o.dataVersion + " 运行预检</button>";
   if (!o.precheck) h += '<p class="muted" style="margin-top:10px">尚未运行预检。</p>';
   else if (o.precheck.version !== o.dataVersion) h += '<div class="warnbox" style="margin-top:10px">资料已升至 V' + o.dataVersion + "，下方为 V" + o.precheck.version + " 的旧结果，请重新运行预检。</div>" + precheckTable(o);
   else h += precheckTable(o);
   h += "</div>";
-  const appl = unappliedKeys(o);
+  const appl = pendingConfirmKeys(o).length ? [] : unappliedKeys(o);
   if (S.role === "货代" && appl.length) h += '<div class="panel"><div class="okbox" style="margin-bottom:10px">客户已确认：' + appl.map(k => FIELDS.find(f => f.key === k).label + " = " + esc(o.confirmations[k].value)).join("；") + '。可一键写入装运指示，生成新版资料。</div><button class="btn" onclick="applyConfirmations()">按确认结果更新装运指示</button></div>';
   return h;
+}
+function ignoreControls(key) {
+  return '<div class="fld"><label>忽略理由（必填）<input type="text" required></label><button class="btn ghost sm" data-k="' + esc(key) + '" onclick="ignoreDiff(this)">标记为识别误报/不适用</button></div>';
+}
+function ignoredNote(o, key) {
+  const record = o.confirmations[key];
+  return '<p class="muted">' + esc(record.by) + "已处理-忽略" + ' · V' + record.dataVersion + ' · ' + esc(record.at) + '<br>' + "理由：" + esc(record.basis) + '</p>';
 }
 function precheckTable(o) {
   const p = o.precheck;
   let h = '<div class="tblwrap" style="margin-top:12px"><table><tr><th style="width:90px">字段</th><th>各资料取值（原文依据）</th><th style="width:110px">状态</th><th style="width:200px">说明</th></tr>';
   p.rows.forEach(r => {
     const vals = r.parts.length ? r.parts.map(x => esc(x.doc.split(" ")[0]) + "：" + esc(x.f.v) + (x.f.uncertain ? "（识别不确定）" : "")).join("<br>") : "—";
-    h += "<tr><td>" + r.label + (r.key_field ? ' <span class="pill info">关键</span>' : "") + "</td><td>" + vals + "</td><td>" + statusPill(r.status) + "</td><td>" + esc(r.detail) + "</td></tr>";
+    const resolution = ignoredDiff(o, r.key) && p.version === o.dataVersion ? ignoredNote(o, r.key)
+      : S.role === "货代" && pendingConfirmKeys(o).includes(r.key) ? ignoreControls(r.key) : "";
+    h += "<tr><td>" + r.label + (r.key_field ? ' <span class="pill info">关键</span>' : "") + "</td><td>" + vals + "</td><td>" + statusPill(r.status) + "</td><td>" + esc(r.detail) + resolution + "</td></tr>";
   });
   h += '</table></div><p class="muted" style="margin-top:8px">预检时间 ' + p.at + ' · 基于资料版本 V' + p.version + '。「一致 / 不一致 / 未参与检查 / 识别不确定」分别显示，未覆盖项目不会被绿色“通过”掩盖。</p>';
   return h;
@@ -634,21 +693,29 @@ function confirmItemHtml(o, key) {
   const r = o.precheck.rows.find(x => x.key === key); if (!r) return "";
   const c = o.confirmations[key];
   const valid = confirmValid(o, key);
+  const ignored = ignoredDiff(o, key);
   const orig = r.parts.map(x => esc(x.doc.split(" ")[0]) + "：" + esc(x.f.v)).join("；");
-  let h = '<div class="citem' + (valid ? " done" : "") + '">';
+  let h = '<div class="citem' + (valid || ignored ? " done" : "") + '">';
   if (key === "qty") h += '<div class="q">件数不一致：' + orig + '。请确认最终件数并提供依据。</div><div class="orig">原文依据 — ' + orig + '</div>';
-  else h += '<div class="q">收货人地址发生变化：' + orig + '。请确认新地址是否用于本票单证。</div><div class="orig">原文依据 — ' + orig + '</div>';
+  else h += '<div class="q">收货人地址不一致：' + orig + '。请选择本票使用的地址并填写依据。</div><div class="orig">原文依据 — ' + orig + '</div>';
   if (valid) {
-    h += '<p style="font-size:13px">✅ 已确认：<b>' + esc(c.value) + '</b>｜依据：' + esc(c.basis) + '<br><span class="muted">确认人：' + c.by + "｜时间：" + c.at + "｜绑定资料版本：V" + c.dataVersion + "</span></p>";
+    h += '<p style="font-size:13px">✅ 已确认：<b>' + esc(c.value) + '</b>｜依据：' + esc(c.basis) + (c.attachment ? "<br>" + esc(c.attachment) : "") + '<br><span class="muted">确认人：' + c.by + "｜时间：" + c.at + "｜绑定资料版本：V" + c.dataVersion + "</span></p>";
+  } else if (ignored) {
+    h += ignoredNote(o, key);
   } else if (c) {
     h += '<div class="warnbox">此前的确认已失效（资料已修改或版本已变更），请重新确认。</div>';
   }
-  if (S.role === "出口企业" && !valid) {
-    if (key === "qty") h += '<div class="fld"><label>最终件数（箱）</label><input type="number" id="cf_qty" min="1" placeholder="如：100"></div><div class="fld"><label>确认依据（可填写依据说明，附件在下方）</label><input type="text" id="cf_qty_basis" placeholder="如：以装箱单与发票为准，附出库单"></div>';
-    else h += '<div class="fld"><label>请选择本票使用的地址</label><label style="display:block;font-size:13px;color:#1f2937;margin:6px 0"><input type="radio" name="cf_addr" value="' + ADDR_NEW + '"> 新地址（商业发票）：' + ADDR_NEW + '</label><label style="display:block;font-size:13px;color:#1f2937"><input type="radio" name="cf_addr" value="' + ADDR_OLD + '"> 旧地址（装运指示）：' + ADDR_OLD + '</label></div><div class="fld"><label>确认依据</label><input type="text" id="cf_addr_basis" placeholder="如：收货人已书面通知变更地址"></div>';
-    h += '<div class="fld"><label>附件（可选，演示仅记录文件名）</label><input type="file"></div><button class="btn" data-k="' + key + '" onclick="clientConfirm(this.dataset.k)">确认此项</button>';
+  if (S.role === "出口企业" && !valid && !ignored) {
+    if (key === "qty") h += '<div class="fld"><label>最终件数（箱）</label><input type="number" id="cf_qty" min="1" placeholder="如：100"></div><div class="fld"><label>确认依据（必填）</label><input type="text" id="cf_qty_basis" placeholder="如：以装箱单与发票为准"></div>';
+    else {
+      const options = [...new Map(r.parts.map(part => [part.f.v, part.doc]))];
+      h += '<div class="fld"><label>请选择本票使用的地址</label>'
+        + options.map(([value, doc]) => '<label style="display:block;margin:6px 0"><input type="radio" name="cf_addr" value="' + esc(value) + '"> ' + esc(value) + ' · ' + esc(doc) + '</label>').join("")
+        + '</div><div class="fld"><label>确认依据（必填）</label><input type="text" id="cf_addr_basis" placeholder="如：收货人已书面通知变更地址"></div>';
+    }
+    h += '<div class="fld"><label>附件（可选，仅记录文件名）</label><input type="file" id="cf_attachment_' + esc(key) + '"></div><button class="btn" data-k="' + key + '" onclick="clientConfirm(this.dataset.k)">确认此项</button>';
   }
-  if (S.role === "货代") h += '<p class="muted">' + (valid ? "客户已确认，见上方记录。" : "等待客户确认。货代不能代替客户勾选完成——确认必须由客户在本页作出并绑定版本。") + "</p>";
+  if (S.role === "货代" && !valid && !ignored) h += ignoreControls(key);
   h += "</div>";
   return h;
 }
@@ -658,7 +725,7 @@ function pageConfirm(o) {
     h += '<div class="panel"><h3>客户确认</h3><p class="muted">' + (o.docs.length ? "当前资料版本 V" + o.dataVersion + " 尚未运行预检，暂无可确认事项。货代先在「资料与预检」运行预检，差异会自动生成确认事项。" : "本货单尚无资料。") + "</p></div>";
     return h;
   }
-  const keys = diffs(o).filter(r => r.key_field).map(r => r.key);
+  const keys = diffs(o).filter(r => r.key_field && (S.role === "货代" || !ignoredDiff(o, r.key))).map(r => r.key);
   const pend = pendingConfirmKeys(o);
   if (S.role === "出口企业") {
     h += '<div class="panel"><h3>待确认事项</h3>';
@@ -670,8 +737,8 @@ function pageConfirm(o) {
     if (!keys.length) h += '<div class="okbox">当前版本无关键差异，无需客户确认。</div>';
     else {
       h += '<p class="muted" style="margin-bottom:10px">争议项由预检差异自动生成。货代整理问题后发送确认请求，客户在自己的入口逐项确认；结果会直接出现在这里，无须重新整理客户回复。</p>';
-      if (!o.confirmRequested) h += '<button class="btn" onclick="sendConfirmRequest()">发送确认请求（邀请码 ' + o.invite + '）</button>';
-      else h += '<p class="muted" style="margin-bottom:10px">确认请求已发送，等待客户处理（待确认 ' + pend.length + " 项）。</p>";
+      if (pend.length && o.confirmRequested !== o.dataVersion) h += '<button class="btn" onclick="sendConfirmRequest()">发送确认请求（邀请码 ' + o.invite + '）</button>';
+      else if (pend.length) h += '<p class="muted" style="margin-bottom:10px">已在本机发起确认请求（待确认 ' + pend.length + " 项）。</p>";
       h += keys.map(k => confirmItemHtml(o, k)).join("");
     }
     h += "</div>";
@@ -682,8 +749,8 @@ function pageConfirm(o) {
 <script>
 function pageDraft(o) {
   let h = '<div class="panel"><h3>草稿生成与下载</h3>';
-  const bl = blockers(o);
   const canDraft = canGenerateDraft(o);
+  const submitReason = submitBlocker(o);
   if (!canDraft) h += '<div class="blocker">尚不能生成草稿：关键差异未解决或当前版本未完成预检，不能进入可提交状态。请先在「资料与预检」「客户确认」处理阻塞问题。</div>';
   else if (S.role === "货代") h += '<button class="btn" onclick="genDraft()">' + (o.draft && o.draft.version === o.dataVersion ? "重新生成草稿" : "生成装运指示草稿") + "</button>";
   if (o.draft) {
@@ -694,24 +761,29 @@ function pageDraft(o) {
   }
   h += "</div>";
   h += '<div class="panel" id="returnPanel"><h3>提交与回件<span class="tag">船公司反馈并入此模块，用模拟回件展示</span></h3>';
+  if (S.role === "货代" && !currentSubmission(o)) {
+    h += '<button class="btn" onclick="recordSubmit()"' + (submitReason ? ' disabled' : '') + '>记录模拟提交</button>';
+    if (submitReason) h += '<p class="muted" style="margin-top:8px">' + esc(submitReason) + '</p>';
+  }
   if (!o.submissions.length) {
-    h += '<p class="muted" style="margin-bottom:10px">尚未记录提交。提交沿货代原有渠道进行，本页只记录提交事实与版本。</p>';
-    if (S.role === "货代") h += '<button class="btn" ' + (o.draft && o.draft.version === o.dataVersion ? 'onclick="recordSubmit()"' : "disabled") + ">记录模拟提交</button>" + (o.draft && o.draft.version === o.dataVersion ? "" : '<p class="muted" style="margin-top:8px">需先生成当前版本草稿。</p>');
+    h += '<p class="muted" style="margin-bottom:10px">尚未记录模拟提交。本页保存提交时间与草稿版本，供回件核对。</p>';
   } else {
     const sub = o.submissions[o.submissions.length - 1];
     h += '<div class="okbox">已提交：' + sub.t + "｜提交版本 V" + sub.version + "｜件数 " + esc(sub.snapshot.qty) + "｜地址 " + esc(sub.snapshot.addr) + "</div>";
     if (o.amendments.length) h += o.amendments.map(a => '<div class="warnbox">' + a.t + "：" + esc(a.text) + "</div>").join("");
-    if (!o.returnDoc) {
+    if (!currentSubmission(o) || !canDraft) {
+      h += '<p class="muted">' + "上方为历史提交快照。请完成当前草稿的模拟提交后再核对回件。" + "</p>";
+    } else if (!o.returnDoc) {
       h += '<p class="muted" style="margin-bottom:10px">当前状态：<b>等待回件</b>。提交不等于完成，须等回件核对通过。</p>';
       if (S.role === "货代") h += '<button class="btn" onclick="loadReturn(\'old\')">载入模拟提单草稿（回件）</button>';
     } else {
       h += '<div class="tblwrap"><table><tr><th style="width:110px">回件</th><td>' + esc(o.returnDoc.kind) + "｜" + o.returnDoc.at + '</td></tr><tr><th>回件地址</th><td>' + esc(o.returnDoc.fields.addr) + '</td></tr><tr><th>已提交地址</th><td>' + esc(sub.snapshot.addr) + "</td></tr></table></div>";
       if (o.returnCheck && !o.returnCheck.ok) {
-        h += '<div class="blocker" style="margin-top:10px">回件核对未通过：' + o.returnCheck.mism.map(m => "「" + m.label + "」回件为 " + esc(m.returned) + "，与已确认版本 " + esc(m.submitted) + " 不一致").join("；") + "，需要继续处理。</div>";
+        h += '<div class="blocker" style="margin-top:10px">回件核对未通过：' + o.returnCheck.mism.map(m => "「" + m.label + "」回件为 " + esc(m.returned) + "，与提交快照 " + esc(m.submitted) + " 不一致").join("；") + "，需要继续处理。</div>";
         if (S.role === "货代") h += '<button class="btn" onclick="loadReturn(\'fixed\')">载入修正回件并核对</button>';
       } else if (o.returnCheck && o.returnCheck.ok) {
-        h += '<div class="okbox" style="margin-top:10px">回件核对通过：回件与已确认版本一致。</div>';
-        if (o.completed) h += '<div class="okbox">✅ 本票资料流程已完成（单证准备与核对完成，不代表货物运输或交付完成）。</div>';
+        h += '<div class="okbox" style="margin-top:10px">回件核对通过：回件与提交快照一致。</div>';
+        if (verificationComplete(o)) h += '<div class="okbox">✅ 本票资料流程已完成（单证准备与核对完成，不代表货物运输或交付完成）。</div>';
       }
     }
   }
@@ -726,14 +798,14 @@ function pagePlan(o) {
     + '<div class="card"><div class="k">已处理票数</div><div class="v">' + used + ' 票</div><div class="d">生成草稿即计入，同票重检不重复扣票</div></div>'
     + '<div class="card"><div class="k">剩余额度</div><div class="v">' + left + ' 票</div><div class="d">本月模拟用量</div></div>'
     + '<div class="card"><div class="k">额外人工服务</div><div class="v" style="font-size:14px">另行报价</div><div class="d">超出套餐的人工复核按单沟通报价</div></div></div>';
-  h += '<p class="muted">定价假设按每票节省的处理时间与减少差错返工的成本评估。计费口径：一票从生成首份草稿起计 1 票；同票范围内的重新预检、重新导出、回件核对均不重复扣票。本页订单与用量均为模拟数据。</p></div>';
+  h += '<p class="muted">计费口径：一票从生成首份草稿起计 1 票；同票范围内的重新预检、重新导出、回件核对均不重复扣票。价格为假设，订单与用量均为模拟数据，无实际扣款。货代付费，出口企业受邀确认免费。</p></div>';
   h += '<div class="panel"><h3>本账号货单（模拟）</h3><div class="tblwrap"><table><tr><th>货单号</th><th>名称</th><th>资料版本</th><th>状态</th><th></th></tr>'
-    + S.orders.map(x => "<tr><td>" + x.id + "</td><td>" + esc(x.name) + "</td><td>V" + x.dataVersion + "</td><td>" + (x.completed ? "资料流程完成" : S.billed.includes(x.id) ? "已生成草稿（计票）" : "处理中") + '</td><td><button class="btn ghost sm" data-id="' + x.id + '" onclick="switchOrder(this.dataset.id)">打开</button></td></tr>').join("")
+    + S.orders.map(x => "<tr><td>" + x.id + "</td><td>" + esc(x.name) + "</td><td>V" + x.dataVersion + "</td><td>" + ticketStatus(x) + '</td><td><button class="btn ghost sm" data-id="' + x.id + '" onclick="switchOrder(this.dataset.id)">打开</button></td></tr>').join("")
     + "</table></div></div>";
   return h;
 }
 
-/* ================= guided demo ================= */
+/* ================= workflow and quick guide ================= */
 const [, P_DOCS, P_CONFIRM, P_DRAFT] = PAGES;
 const [T_FWD, T_CLI] = ROLES;
 const TOUR_KEY = "yipiao-tour-v3";
@@ -744,9 +816,33 @@ let LANDING = true;
 try { if (new URLSearchParams(location.search).get("demo") === "1" || sessionStorage.getItem(LAND_KEY)) LANDING = false; } catch (e) {}
 
 function checkedNow(o) { return !!(o.precheck && o.precheck.version === o.dataVersion); }
-function keyDiffKeys(o) { return diffs(o).filter(r => r.key_field).map(r => r.key); }
+function keyDiffKeys(o) { return diffs(o).filter(r => r.key_field && !ignoredDiff(o, r.key)).map(r => r.key); }
 function draftCurrent(o) { return !!(o.draft && o.draft.version === o.dataVersion); }
-function canGenerateDraft(o) { return o.docs.length > 0 && checkedNow(o) && keyDiffKeys(o).length === 0; }
+function canGenerateDraft(o) {
+  return o.docs.length > 0 && checkedNow(o) && keyDiffKeys(o).length === 0 && unappliedKeys(o).length === 0;
+}
+function currentSubmission(o) {
+  const sub = o.submissions[o.submissions.length - 1];
+  return draftCurrent(o) && sub?.version === o.dataVersion && sub.draftRevision === o.draft.revision ? sub : null;
+}
+function verificationComplete(o) {
+  return !!(canGenerateDraft(o) && currentSubmission(o) && o.returnDoc && o.returnCheck?.ok && o.completed);
+}
+function ticketStatus(o) {
+  if (!o.docs.length) return "资料待补充";
+  if (!checkedNow(o)) return "预检待处理";
+  if (pendingConfirmKeys(o).length) return "客户待确认";
+  if (!canGenerateDraft(o) || !currentSubmission(o)) return "货代待复核";
+  if (!o.returnDoc) return "已提交待回件";
+  return verificationComplete(o) ? "单证核对完成" : "回件待处理";
+}
+function submitBlocker(o) {
+  if (!draftCurrent(o)) return "请先生成当前版本草稿。";
+  if (unappliedKeys(o).length) return "请先应用客户确认并重新预检。";
+  if (!canGenerateDraft(o)) return "请先完成当前版本预检并处理所有关键差异。";
+  if (currentSubmission(o)) return "此草稿已记录提交。如需再次提交，请先重新生成草稿。";
+  return "";
+}
 function unappliedKeys(o) {
   const si = o.docs.find(d => d.id === "si");
   if (!si) return [];
@@ -770,6 +866,11 @@ function tourPhase(o) {
 }
 function saveTour() { try { sessionStorage.setItem(TOUR_KEY, JSON.stringify(TOUR)); } catch (e) {} }
 
+function openForwarder() {
+  S.role = T_FWD;
+  save();
+  enterWorkbench();
+}
 function enterWorkbench() {
   LANDING = false;
   try { sessionStorage.setItem(LAND_KEY, "1"); } catch (e) {}
@@ -783,10 +884,9 @@ function showLanding() {
   render();
 }
 function startTour() {
-  const exists = S.orders.find(x => x.id === "YP-20261116-001");
-  if (exists) { const i = S.orders.indexOf(exists); S.orders[i] = caseOrder(); } else S.orders.unshift(caseOrder());
-  S.cur = "YP-20261116-001"; S.role = T_FWD; S.page = P_DOCS;
-  TOUR = { active: true, hint: "演示从初始案例重新开始（V2：旧装运指示 120 箱 / 8 号）。" };
+  selectCase(true);
+  S.role = T_FWD; S.page = P_DOCS;
+  TOUR = { active: true, hint: "快速指引已载入案例初始资料（V2：旧装运指示 120 箱 / 8 号）。" };
   saveTour(); save();
   enterWorkbench();
 }
@@ -795,7 +895,7 @@ function tourClick(act) {
   TOUR.hint = "";
   if (act === "precheck") { S.role = T_FWD; S.page = P_DOCS; doPrecheck(); return; }
   if (act === "toClient") { setRole(T_CLI); return; }
-  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "请在下方争议项中选择/填写确认内容，再点「确认此项」。演示建议：件数 100 箱；地址选「新地址（商业发票）」88 号。"; save(); render(); scrollToPage(); return; }
+  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "请在下方争议项中选择/填写确认内容并填写依据，再点「确认此项」。案例参考值：件数 100 箱；地址选商业发票中的 Meir 88。"; save(); render(); scrollToPage(); return; }
   if (act === "toFwdDocs") { S.role = T_FWD; go(P_DOCS); return; }
   if (act === "apply") { S.role = T_FWD; S.page = P_DOCS; applyConfirmations(); return; }
   if (act === "genDraft") { S.role = T_FWD; S.page = P_DRAFT; genDraft(); return; }
@@ -826,7 +926,7 @@ function tourInfo(o) {
     if (!checkedNow(o)) { info.text = "装运指示已按确认更新至 V" + o.dataVersion + "。重新预检，确认各资料一致后才能生成草稿。"; info.btns.push({ label: "重新运行预检（V" + o.dataVersion + "）", act: "precheck" }); }
     else { info.text = "V" + o.dataVersion + " 预检通过：关键字段一致。生成可下载、可继续办理的装运指示草稿。"; info.btns.push({ label: "③ 生成装运指示草稿", act: "genDraft" }); }
   } else {
-    info.text = "装运指示草稿 V" + o.draft.version + " 可下载。" + (o.returnCheck?.ok ? "提单回件与已提交版本一致。" : "记录模拟提交后，可将提单回件与提交快照核对。");
+    info.text = "装运指示草稿 V" + o.draft.version + " 可下载。" + (verificationComplete(o) ? "提单回件与已提交版本一致。" : "记录模拟提交后，可将提单回件与提交快照核对。");
     info.btns.push({ label: "下载草稿（Excel）", act: "export" });
     info.btns.push({ label: "继续：提交与回件核对 →", act: "return", ghost: true });
   }
@@ -838,14 +938,15 @@ function versionChain(o) {
   const confirmed = ["qty", "addr"].filter(k => confirmValid(o, k)).length;
   const pending = pendingConfirmKeys(o).length;
   const checked = checkedNow(o);
-  const retOk = o.returnCheck?.ok;
+  const returnChecked = currentSubmission(o) && o.returnCheck;
+  const retOk = returnChecked?.ok;
   const nodes = [
     { t: "资料 V" + o.dataVersion, d: o.docs.length ? "已载入 " + o.docs.length + " 份资料" : "待导入资料", cls: o.docs.length ? "done" : "now" },
     { t: "货代预检", d: checked ? "关键差异 " + keyDiffKeys(o).length + " 项" : "等待当前版本预检", cls: checked ? "done" : "" },
     { t: "客户确认", d: pending ? "待确认 " + pending + " 项" : confirmed ? "已确认 " + confirmed + " 项（V" + o.dataVersion + "）" : applied ? "已引用 V" + (applied.v - 1) + " 的确认" : "仅确认争议字段", cls: pending ? "now" : confirmed || applied ? "done" : "" },
     { t: "新版资料", d: applied ? "按确认更新至 V" + applied.v : "待应用确认", cls: applied ? "done" : "" },
     { t: "装运指示草稿", d: draftCurrent(o) ? "V" + o.draft.version + " 可下载" : "待生成当前版本草稿", cls: draftCurrent(o) ? "done" : "" },
-    { t: "提单回件核对", d: retOk ? "与提交快照一致" : o.returnCheck ? "已标出差异" : "等待模拟回件", cls: retOk ? "done" : "" }
+    { t: "提单回件核对", d: retOk ? "与提交快照一致" : returnChecked ? "已标出差异" : "等待模拟回件", cls: retOk ? "done" : "" }
   ];
   return '<div class="vchain">' + nodes.map((n, i) => '<div class="vnode ' + n.cls + '"><div class="vt">' + n.t + '</div><div class="vd">' + n.d + '</div></div>' + (i < nodes.length - 1 ? '<div class="varrow">→</div>' : "")).join("") + "</div>";
 }
@@ -867,8 +968,8 @@ function renderTourBar() {
 function renderVersionPanel() {
   const el = $("vcPanel"); if (!el) return;
   const o = O();
-  el.innerHTML = '<div class="vc-head"><div><b>一票版本协同</b><span class="vc-sub">确认记录绑定所核对的资料版本</span></div>'
-    + '<button class="btn sm ghost" onclick="startTour()">▶ 30 秒演示</button></div>' + versionChain(o);
+  el.innerHTML = '<div class="vc-head"><div><b>货代单证准备工具</b><span class="vc-sub">确认记录绑定所核对的资料版本</span></div>'
+    + '<button class="btn sm ghost" onclick="startTour()">30 秒快速指引</button></div>' + versionChain(o);
 }
 
 function renderLanding() {
@@ -892,10 +993,10 @@ function render() {
   $("cards").innerHTML =
     '<div class="card"><div class="k">当前货单</div><div class="v" style="font-size:14px">' + esc(o.name) + '</div><div class="d">' + o.id + " · " + esc(o.from) + " → " + esc(o.to) + "</div></div>"
     + '<div class="card"><div class="k">资料版本</div><div class="v">V' + o.dataVersion + '</div><div class="d">' + (o.draft ? "草稿 V" + o.draft.version + " 已生成" : "尚无草稿") + "</div></div>"
-    + '<div class="card"><div class="k">阻塞问题</div><div class="v">' + (o.completed ? "已完成" : bl.length + " 项") + '</div><div class="d">' + (o.completed ? "回件核对通过" : "关键差异未解决不能提交") + "</div></div>"
+    + '<div class="card"><div class="k">货单状态</div><div class="v" style="font-size:16px">' + ticketStatus(o) + '</div><div class="d">' + (bl.length ? bl.length + " 项待处理" : "当前无阻塞问题") + "</div></div>"
     + '<div class="card"><div class="k">资料截止</div><div class="v" style="font-size:14px">' + esc(o.deadline) + '</div><div class="d">订舱号 ' + esc(o.bookingNo) + "</div></div>";
-  $("roleName").textContent = S.role + (S.role === "货代" ? "（森屿国际货运）" : "（森屿家居 · 出口企业）");
-  $("roles").innerHTML = ROLES.map(r => '<button class="' + (S.role === r ? "on" : "") + '" data-r="' + r + '" onclick="setRole(this.dataset.r)">' + r + "</button>").join("") + '<button data-r="" onclick="resetAll()" style="border-color:#fca5a5;color:#b91c1c">重置演示数据</button>';
+  $("roleName").textContent = S.role;
+  $("roles").innerHTML = ROLES.map(r => '<button class="' + (S.role === r ? "on" : "") + '" data-r="' + r + '" onclick="setRole(this.dataset.r)">' + r + "</button>").join("") + '<button data-r="" onclick="resetAll()" style="border-color:#fca5a5;color:#b91c1c">重置本机数据</button>';
   $("page").innerHTML = S.page === "一票总览" ? pageOverview(o) : S.page === "资料与预检" ? pageDocs(o) : S.page === "客户确认" ? pageConfirm(o) : S.page === "草稿与回件" ? pageDraft(o) : pagePlan(o);
   renderTourBar(); renderVersionPanel(); renderLanding();
   $("logBox").innerHTML = o.log.length ? o.log.map(l => '<div><span class="t">' + l.t + "</span>" + esc(l.text) + "</div>").join("") : '<div class="muted">暂无记录。</div>';
