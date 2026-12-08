@@ -207,7 +207,12 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad2 = n => String(n).padStart(2, "0");
 function nowStr() { const d = new Date(); return (d.getMonth() + 1) + "/" + d.getDate() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
-function toast(msg) { $("toastRoot").innerHTML = '<div class="toast">' + esc(msg) + "</div>"; setTimeout(() => { $("toastRoot").innerHTML = ""; }, 3400); }
+let toastTimer;
+function toast(msg) {
+  clearTimeout(toastTimer);
+  $("toastRoot").innerHTML = '<div class="toast">' + esc(msg) + "</div>";
+  toastTimer = setTimeout(() => { $("toastRoot").innerHTML = ""; }, 3400);
+}
 function closeModal() { $("modalRoot").innerHTML = ""; }
 
 /* ---------- minimal XLSX writer (stored zip, inline strings) ---------- */
@@ -418,14 +423,21 @@ function effectiveFields(order) {
 </script>
 <script>
 /* ================= actions ================= */
-function go(p) { S.page = p; save(); render(); window.scrollTo(0, 0); }
+function go(p, message = p === S.page ? "已在当前页面" : "") {
+  S.page = p; save(); render(); window.scrollTo(0, 0);
+  if (message) toast(message);
+}
 function setRole(r) {
   S.role = r;
   if (r === "出口企业") S.page = "客户确认";
   if (r === "货代" && S.page === "客户确认") { /* forwarder may view the confirm page too */ }
   log("切换查看入口：" + r + "（数据保留）"); save(); render();
 }
-function switchOrder(id) { S.cur = id; save(); render(); }
+function switchOrder(id) {
+  const message = (S.cur === id ? "已打开当前货单 " : "已切换到货单 ") + id;
+  S.cur = id;
+  go(PAGES[0], message);
+}
 function doPrecheck() {
   const o = O();
   o.precheck = runPrecheck(o);
@@ -440,8 +452,9 @@ function importSample() {
 }
 function editSiField(key, val) {
   const o = O(); const si = o.docs.find(d => d.id === "si"); if (!si) return;
+  if (!val) { toast("请输入修改后的值"); return; }
   const old = si.fields[key].v;
-  if (old === val) return;
+  if (old === val) { toast("内容未变化，未升版本"); return; }
   si.fields[key].v = val; si.fields[key].uncertain = false;
   const wasConfirmed = confirmValid(o, key);
   o.dataVersion++; o.precheck = null;
@@ -558,7 +571,8 @@ function loadReturn(kind) {
   save(); render();
 }
 function postMsg() {
-  const inp = $("msgInput"); const v = inp.value.trim(); if (!v) return;
+  const inp = $("msgInput"); const v = inp.value.trim();
+  if (!v) { toast("请输入留言内容后再发送"); return; }
   O().msgs.push({ role: S.role, t: nowStr(), text: v });
   log(S.role + "留言一条（沟通记录，不作为业务确认依据）");
   save(); render();
@@ -577,7 +591,8 @@ function loadCase(manual) {
   save(); render(); if (manual) toast("已载入案例：上海 → 安特卫普，100 箱桌椅");
 }
 function resetAll() {
-  $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>重置本机数据？</h3><p class="muted" style="margin-bottom:16px">将清除本机浏览器内全部货单与记录，恢复为初始案例。</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="doReset()">确认重置</button></div></div></div>';
+  $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>重置本机数据？</h3><p class="muted" style="margin-bottom:16px">将清除本机浏览器内全部货单与记录，恢复为初始案例。</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" data-modal-primary onclick="doReset()">确认重置</button></div></div></div>';
+  $("modalRoot").querySelector("[data-modal-primary]").focus();
 }
 function doReset() { localStorage.removeItem(LS_KEY); S = freshState(); save(); closeModal(); render(); toast("已重置为初始案例"); }
 function openNew() {
@@ -588,7 +603,8 @@ function openNew() {
     + '<div class="grid2"><div class="fld"><label>发货人</label><input type="text" id="nf_shipper" placeholder="如：上海甬通家具有限公司"></div><div class="fld"><label>订舱号</label><input type="text" id="nf_booking" placeholder="OL-SHA-20261120-001"></div></div>'
     + '<div class="grid2"><div class="fld"><label>收货人</label><input type="text" id="nf_consignee"></div><div class="fld"><label>资料截止时间</label><input type="text" id="nf_deadline" placeholder="如：2026-11-25 18:00"></div></div>'
     + '<p class="muted" style="margin-bottom:14px">空白货单不继承案例的示例文件，资料需另行导入。</p>'
-    + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="doNew()">创建货单</button></div></div></div>';
+    + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" data-modal-primary onclick="doNew()">创建货单</button></div></div></div>';
+  $("nf_name").focus();
 }
 function doNew() {
   const name = $("nf_name").value.trim(); if (!name) { toast("请填写货单名称"); return; }
@@ -601,7 +617,8 @@ function openJoin() {
   $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>邀请码加入</h3>'
     + '<div class="fld"><label>输入货单邀请码（8 位）</label><input type="text" id="jf_code" placeholder="如：YP16A2B8" style="text-transform:uppercase"></div>'
     + '<p class="muted" style="margin-bottom:14px">校验通过后将以「出口企业」入口打开该货单的确认页。邀请码仅在保存该货单的浏览器内有效。</p>'
-    + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="doJoin()">进入确认页</button></div></div></div>';
+    + '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" data-modal-primary onclick="doJoin()">进入确认页</button></div></div></div>';
+  $("jf_code").focus();
 }
 function doJoin() {
   const code = $("jf_code").value.trim().toUpperCase();
@@ -1002,6 +1019,25 @@ function render() {
   $("logBox").innerHTML = o.log.length ? o.log.map(l => '<div><span class="t">' + l.t + "</span>" + esc(l.text) + "</div>").join("") : '<div class="muted">暂无记录。</div>';
   $("histBox").innerHTML = o.history.length ? o.history.map(x => '<div><span class="t">' + x.t + "</span>V" + x.v + "：" + esc(x.text) + "</div>").join("") : '<div class="muted">暂无记录。</div>';
 }
+document.addEventListener("keydown", event => {
+  if (event.isComposing) return;
+  const modal = $("modalRoot").querySelector(".modal");
+  if (modal) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal();
+    } else if (event.key === "Enter" && modal.contains(event.target) && event.target.matches("input")) {
+      event.preventDefault();
+      modal.querySelector("[data-modal-primary]").click();
+    }
+  } else if (event.key === "Enter" && event.target === $("msgInput")) {
+    event.preventDefault();
+    postMsg();
+  }
+});
+$("modalRoot").addEventListener("click", event => {
+  if (event.target.matches(".modalwrap")) closeModal();
+});
 save(); render();
 </script>
 </body>
