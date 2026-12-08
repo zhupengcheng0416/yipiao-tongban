@@ -83,14 +83,96 @@
     .cards { grid-template-columns: 1fr 1fr; }
     .grid2 { grid-template-columns: 1fr; }
   }
+  /* ---- landing + 30s tour (v3) ---- */
+  .landing { min-height: 100vh; background: linear-gradient(160deg, #0b1f4b 0%, #143a7a 55%, #1d4ed8 100%); color: #fff; padding: 28px 18px 40px; }
+  .lp { max-width: 1040px; margin: 0 auto; }
+  .lp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
+  .lp-brand { font-size: 22px; font-weight: 800; }
+  .lp-brand small { font-size: 10px; letter-spacing: .14em; opacity: .7; margin-left: 6px; font-weight: 400; }
+  .lp-top a { color: #fff; border: 1px solid rgba(255,255,255,.45); border-radius: 8px; padding: 6px 12px; font-size: 13px; text-decoration: none; }
+  .lp-title { font-size: 46px; line-height: 1.2; font-weight: 800; margin-bottom: 16px; }
+  .lp-lead { font-size: 16px; line-height: 1.85; max-width: 860px; color: #e0e7ff; margin-bottom: 26px; }
+  .lp-flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+  .lp-node { flex: 1; min-width: 150px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 12px 12px; }
+  .lp-node.hl { background: #fff; color: #0b1f4b; border-color: #fff; }
+  .lp-node b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .lp-node span { font-size: 12px; opacity: .8; }
+  .lp-arrow { align-self: center; font-size: 20px; opacity: .8; }
+  .lp-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+  .lp-main { background: #f59e0b; color: #1f2937; font-weight: 700; font-size: 16px; padding: 12px 24px; }
+  .lp-main:hover { background: #d97706; color: #fff; }
+  .lp-cta .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+  .lp-30 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px; }
+  .lp-s { background: rgba(255,255,255,.95); color: #1f2937; border-radius: 12px; padding: 14px 16px; }
+  .lp-s .n { font-size: 12px; color: #2563eb; font-weight: 700; margin-bottom: 4px; }
+  .lp-s b { display: block; font-size: 15px; margin-bottom: 6px; }
+  .lp-s span { font-size: 12.5px; color: #4b5563; line-height: 1.65; }
+  .lp-foot { font-size: 12px; line-height: 1.7; color: #c7d2fe; border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; }
+  .vc-panel { background: #fff; border: 1px solid #dbeafe; border-left: 4px solid #2563eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .vc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+  .vc-sub { color: #4b5563; font-size: 12.5px; margin-left: 10px; }
+  .vchain { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; }
+  .vnode { flex: 1; min-width: 120px; border-radius: 10px; padding: 9px 10px; background: #f3f4f6; border: 1px solid #e5e7eb; }
+  .vnode.done { background: #ecfdf5; border-color: #a7f3d0; }
+  .vnode.now { background: #eff6ff; border-color: #93c5fd; }
+  .vnode .vt { font-size: 13px; font-weight: 700; }
+  .vnode.done .vt::before { content: "✓ "; color: #059669; }
+  .vnode .vd { font-size: 11.5px; color: #6b7280; margin-top: 3px; line-height: 1.5; }
+  .varrow { align-self: center; color: #9ca3af; }
+  .tourbar { position: sticky; top: 0; z-index: 40; background: #0b1f4b; color: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(11,31,75,.25); }
+  .tb-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tb-step { font-size: 12.5px; padding: 3px 10px; border-radius: 14px; background: rgba(255,255,255,.1); }
+  .tb-step.now { background: #f59e0b; color: #1f2937; font-weight: 700; }
+  .tb-step.done { background: #065f46; }
+  .tb-sep { margin: 0 4px; opacity: .6; }
+  .tb-x { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+  .tb-text { font-size: 14px; line-height: 1.6; margin: 9px 0; }
+  .tb-hint { font-size: 12.5px; background: rgba(245,158,11,.2); border: 1px solid rgba(245,158,11,.5); border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; }
+  .tb-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tb-btns .btn { background: #f59e0b; color: #1f2937; font-weight: 700; }
+  .tb-btns .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+  @media (max-width: 860px) {
+    .lp-title { font-size: 32px; }
+    .lp-30 { grid-template-columns: 1fr; }
+    .lp-arrow, .varrow { display: none; }
+  }
+  #page, #returnPanel { scroll-margin-top: 170px; }
 </style>
 </head>
 <body>
-<div class="app">
+<div id="landing" class="landing">
+  <div class="lp">
+    <div class="lp-top"><span class="lp-brand">Yipiao Tongban <small>FREIGHT FORWARDER DOCUMENTS</small></span><a href="./index.html">中文版</a></div>
+    <h1 class="lp-title">Freight forwarder document tool</h1>
+    <p class="lp-lead">Pre-check three documents for one shipment and identify discrepancies field by field. The customer confirms only disputed fields against a specific version. The forwarder exports a revised shipping instruction (SI) draft for their usual channel, then checks the returned bill of lading (B/L) against the recorded submission.</p>
+    <div class="lp-flow">
+      <div class="lp-node"><b>Packing list · Invoice · SI</b><span>Documents for one shipment</span></div>
+      <div class="lp-arrow">→</div>
+      <div class="lp-node hl"><b>Forwarder pre-check</b><span>Flag field discrepancies</span></div>
+      <div class="lp-arrow">→</div>
+      <div class="lp-node hl"><b>Confirm disputed fields</b><span>Bind confirmations to a version</span></div>
+      <div class="lp-arrow">→</div>
+      <div class="lp-node hl"><b>Revised draft</b><span>Download for the usual channel</span></div>
+      <div class="lp-arrow">→</div>
+      <div class="lp-node"><b>B/L return check</b><span>Compare with the submitted version</span></div>
+    </div>
+    <div class="lp-cta">
+      <button class="btn lp-main" onclick="startTour()">▶ Start 30-second demo</button>
+      <button class="btn ghost" onclick="enterWorkbench()">Explore the workstation</button>
+    </div>
+    <div class="lp-30">
+      <div class="lp-s"><div class="n">① About 10 seconds</div><b>Forwarder pre-check</b><span>The packing list shows 100 cartons and the invoice gives No. 88. The old SI shows 120 cartons and No. 8. Pre-check flags both differences.</span></div>
+      <div class="lp-s"><div class="n">② About 10 seconds</div><b>Confirm disputed fields</b><span>Switch to the customer view and confirm 100 cartons and No. 88 against the version reviewed.</span></div>
+      <div class="lp-s"><div class="n">③ About 10 seconds</div><b>Export and reconcile</b><span>Apply the confirmations to create V3, re-check, export the Excel draft, and reconcile a simulated B/L return.</span></div>
+    </div>
+    <div class="lp-foot">This local demo uses an Antwerp-to-Shanghai sample shipment. Data and submission records stay in this browser. Switch roles to act out both sides. The B/L return uses built-in sample data.</div>
+  </div>
+</div>
+<div class="app" id="appRoot">
   <aside class="side">
-    <div class="brand">Yipiao Tongban<small>ONE SHIPMENT. ONE SPACE.</small></div>
+    <div class="brand">Yipiao Tongban<small>FREIGHT FORWARDER DOCUMENTS</small></div>
     <div class="nav" id="nav"></div>
-    <div class="note">New demo built around one forwarder operator processing a single shipment’s documents. Role switching is kept so one presenter can act out both sides. The invite code opens the confirmation page of a specific order; this is currently a local demo with no real cross-device collaboration.</div>
+    <div class="note">Pre-check shipment documents, confirm disputed fields, export a revised draft, and reconcile the B/L return. Role switching and invite codes work within this browser.</div>
   </aside>
   <main class="main">
     <div class="headbar">
@@ -99,12 +181,16 @@
         <div class="sub" id="hSub">Import documents, run a pre-check, let the client confirm only the disputed items, and generate a draft that can proceed.</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" onclick="showLanding()">← Home</button>
+        <button class="btn ghost" onclick="startTour()">▶ 30-second demo</button>
         <button class="btn ghost" onclick="openJoin()">Join with invite code</button>
         <button class="btn ghost" onclick="openNew()">+ New order</button>
         <button class="btn ghost" onclick="loadCase(true)">Load sample case</button>
       <a class="btn ghost" href="./index.html" style="text-decoration:none">中文版</a>
       </div>
     </div>
+    <div class="tourbar" id="tourBar" style="display:none"></div>
+    <div class="vc-panel" id="vcPanel"></div>
     <div class="cards" id="cards"></div>
     <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div style="font-size:13px"><span style="color:#6b7280">Current entry: </span><b id="roleName"></b><span style="color:#9ca3af"> (switching changes the viewpoint only; this order’s data is kept)</span></div>
@@ -237,7 +323,7 @@ if (!S.orders || !S.orders.length) S = freshState();
 function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
 function O() { return S.orders.find(x => x.id === S.cur) || S.orders[0]; }
 function log(text) { O().log.unshift({ t: nowStr(), text: text }); }
-function hist(text) { O().history.unshift({ v: O().dataVersion, t: nowStr(), text: text }); }
+function hist(text, fromConfirmation = false) { O().history.unshift({ v: O().dataVersion, t: nowStr(), text, fromConfirmation }); }
 
 /* ================= precheck engine (data-driven) ================= */
 function runPrecheck(order) {
@@ -370,19 +456,19 @@ function clientConfirm(key) {
 }
 function applyConfirmations() {
   const o = O(); const si = o.docs.find(d => d.id === "si"); if (!si) return;
-  let changed = [];
-  ["qty", "addr"].forEach(k => {
-    const c = o.confirmations[k];
-    if (c && c.status === "Valid" && si.fields[k].v !== c.value) { si.fields[k].v = c.value; changed.push(FIELDS.find(f => f.key === k).label); }
+  const changed = unappliedKeys(o).map(k => {
+    si.fields[k].v = o.confirmations[k].value;
+    return FIELDS.find(f => f.key === k).label;
   });
   if (!changed.length) { toast("No confirmation results to apply"); return; }
   o.dataVersion++; o.precheck = null;
-  hist("Updated the shipping instruction from client confirmations (" + changed.join("、") + "); document version raised to V" + o.dataVersion);
-  log("Forwarder updated the shipping instruction from confirmations: " + changed.join("、"));
+  hist("Updated the shipping instruction from client confirmations (" + changed.join(", ") + "); document version raised to V" + o.dataVersion, true);
+  log("Forwarder updated the shipping instruction from confirmations: " + changed.join(", "));
   save(); render(); toast("Shipping instruction updated to V" + o.dataVersion + "; please run the pre-check again to verify consistency");
 }
 function genDraft() {
   const o = O();
+  if (!canGenerateDraft(o)) return;
   const ef = effectiveFields(o);
   o.draft = { version: o.dataVersion, at: nowStr(), fields: ef };
   if (!S.billed.includes(o.id)) S.billed.push(o.id);
@@ -415,7 +501,7 @@ function recordSubmit() {
   const o = O();
   o.submissions.push({ t: nowStr(), version: o.draft.version, snapshot: Object.assign({}, o.draft.fields) });
   o.returnDoc = null; o.returnCheck = null;
-  log("Forwarder recorded submission: draft V" + o.draft.version + " was submitted to the carrier through the usual channel; now waiting for the return document");
+  log("Forwarder recorded a simulated submission for draft V" + o.draft.version + " and saved the snapshot for the B/L return check");
   save(); render(); toast("Submission recorded; waiting for the return document");
 }
 function loadReturn(kind) {
@@ -494,7 +580,6 @@ function pageOverview(o) {
     + '<tr><th>Route</th><td>' + esc(o.from) + " → " + esc(o.to) + '</td><th>Document deadline</th><td>' + esc(o.deadline) + '</td></tr>'
     + '<tr><th>Shipper</th><td>' + esc(o.shipper || "—") + '</td><th>Consignee</th><td>' + esc(o.consignee || "—") + '</td></tr>'
     + '<tr><th>Cargo</th><td>' + esc(o.cargo) + '</td><th>Current document version</th><td>V' + o.dataVersion + '</td></tr></table></div></div>';
-  h += '<div class="panel"><h3>Later extensions<span class="tag">Not part of phase-1 completion</span></h3><p class="muted">Carrier feedback is handled inside the submission & return module of Draft & Return. Buyer confirmation and local-logistics pickup arrangements are later extensions: phase 1 only judges whether document preparation and verification are complete, and does not require buyer or local-logistics participation.</p></div>';
   h += '<div class="panel"><h3>Messages<span class="tag">Kept, but not a main showcase and never a substitute for business confirmation</span></h3>'
     + (o.msgs.length ? o.msgs.map(m => '<div style="font-size:13px;padding:5px 0;border-bottom:1px dashed #eef0f3"><b>' + esc(m.role) + '</b> <span style="color:#9ca3af">' + m.t + "</span>: " + esc(m.text) + "</div>").join("") : '<p class="muted">No messages yet.</p>')
     + '<div style="display:flex;gap:8px;margin-top:10px"><input type="text" id="msgInput" placeholder="Write a message (no business effect)"><button class="btn ghost" onclick="postMsg()">Send</button></div></div>';
@@ -531,7 +616,7 @@ function pageDocs(o) {
   else if (o.precheck.version !== o.dataVersion) h += '<div class="warnbox" style="margin-top:10px">Documents have moved to V' + o.dataVersion + "; the results below are for V" + o.precheck.version + " and are outdated. Please run the pre-check again.</div>" + precheckTable(o);
   else h += precheckTable(o);
   h += "</div>";
-  const appl = ["qty", "addr"].filter(k => confirmValid(o, k) && o.docs.find(d => d.id === "si") && o.docs.find(d => d.id === "si").fields[k].v !== o.confirmations[k].value);
+  const appl = unappliedKeys(o);
   if (S.role === "Forwarder" && appl.length) h += '<div class="panel"><div class="okbox" style="margin-bottom:10px">Client has confirmed: ' + appl.map(k => FIELDS.find(f => f.key === k).label + " = " + esc(o.confirmations[k].value)).join("; ") + '. Apply them to the shipping instruction in one click to create a new document version.</div><button class="btn" onclick="applyConfirmations()">Update shipping instruction from confirmations</button></div>';
   return h;
 }
@@ -555,7 +640,7 @@ function confirmItemHtml(o, key) {
   else h += '<div class="q">Consignee address has changed: ' + orig + '. Please confirm whether the new address applies to this shipment’s documents.</div><div class="orig">Source text: ' + orig + '</div>';
   if (valid) {
     h += '<p style="font-size:13px">✅ Confirmed: <b>' + esc(c.value) + '</b> | Basis: ' + esc(c.basis) + '<br><span class="muted">Confirmed by: ' + c.by + " | Time: " + c.at + " | Bound to document version: V" + c.dataVersion + "</span></p>";
-  } else if (c && c.status === "Invalidated") {
+  } else if (c) {
     h += '<div class="warnbox">The earlier confirmation is invalid (documents were edited or the version changed). Please confirm again.</div>';
   }
   if (S.role === "Exporter" && !valid) {
@@ -598,7 +683,7 @@ function pageConfirm(o) {
 function pageDraft(o) {
   let h = '<div class="panel"><h3>Draft generation & download</h3>';
   const bl = blockers(o);
-  const canDraft = o.docs.length && o.precheck && o.precheck.version === o.dataVersion && diffs(o).filter(r => r.key_field).length === 0;
+  const canDraft = canGenerateDraft(o);
   if (!canDraft) h += '<div class="blocker">A draft cannot be generated yet: key differences are unresolved or the current version has not been pre-checked, so the order cannot enter a submittable state. Please clear the blocking issues under Documents & Pre-check and Client Confirmation first.</div>';
   else if (S.role === "Forwarder") h += '<button class="btn" onclick="genDraft()">' + (o.draft && o.draft.version === o.dataVersion ? "Regenerate draft" : "Generate shipping instruction draft") + "</button>";
   if (o.draft) {
@@ -608,10 +693,10 @@ function pageDraft(o) {
     if (o.draft.version !== o.dataVersion) h += '<div class="warnbox" style="margin-top:10px">Documents have moved to V' + o.dataVersion + "; this draft is outdated. Please regenerate before submitting.</div>";
   }
   h += "</div>";
-  h += '<div class="panel"><h3>Submission & return document<span class="tag">Carrier feedback lives in this module, shown with simulated return documents</span></h3>';
+  h += '<div class="panel" id="returnPanel"><h3>Submission & return document<span class="tag">Carrier feedback lives in this module, shown with simulated return documents</span></h3>';
   if (!o.submissions.length) {
-    h += '<p class="muted" style="margin-bottom:10px">No submission recorded yet. Submission itself goes through the forwarder’s usual channel; this page only records the fact and the version.</p>';
-    if (S.role === "Forwarder") h += '<button class="btn" ' + (o.draft && o.draft.version === o.dataVersion ? 'onclick="recordSubmit()"' : "disabled") + ">Record submission (submit current draft)</button>" + (o.draft && o.draft.version === o.dataVersion ? "" : '<p class="muted" style="margin-top:8px">A draft of the current version is required first.</p>');
+    h += '<p class="muted" style="margin-bottom:10px">Record a simulated submission to save a local snapshot for the return check. In practice, the forwarder uses their usual submission channel.</p>';
+    if (S.role === "Forwarder") h += '<button class="btn" ' + (o.draft && o.draft.version === o.dataVersion ? 'onclick="recordSubmit()"' : "disabled") + ">Record simulated submission</button>" + (o.draft && o.draft.version === o.dataVersion ? "" : '<p class="muted" style="margin-top:8px">A draft of the current version is required first.</p>');
   } else {
     const sub = o.submissions[o.submissions.length - 1];
     h += '<div class="okbox">Submitted: ' + sub.t + " | Submitted version V" + sub.version + " | Quantity " + esc(sub.snapshot.qty) + " | Address: " + esc(sub.snapshot.addr) + "</div>";
@@ -641,11 +726,155 @@ function pagePlan(o) {
     + '<div class="card"><div class="k">Processed shipments</div><div class="v">' + used + ' shipments</div><div class="d">Counted once a draft is generated; re-checks of the same order are not counted again</div></div>'
     + '<div class="card"><div class="k">Remaining quota</div><div class="v">' + left + ' shipments</div><div class="d">Simulated usage this month</div></div>'
     + '<div class="card"><div class="k">Extra manual services</div><div class="v" style="font-size:14px">Quoted separately</div><div class="d">Manual review beyond the plan is quoted per case</div></div></div>';
-  h += '<p class="muted">Billing rule: an order counts as 1 shipment once its first draft is generated; re-checks, re-exports and return verification within the same order are not counted again. All orders and usage on this page are simulated.</p></div>';
+  h += '<p class="muted">The pricing hypothesis is based on time saved per shipment and the cost of correcting document errors. Billing rule: an order counts as 1 shipment once its first draft is generated; re-checks, re-exports and return verification within the same order are not counted again. All orders and usage on this page are simulated.</p></div>';
   h += '<div class="panel"><h3>Orders under this account (simulated)</h3><div class="tblwrap"><table><tr><th>Order No.</th><th>Name</th><th>Document version</th><th>Status</th><th></th></tr>'
     + S.orders.map(x => "<tr><td>" + x.id + "</td><td>" + esc(x.name) + "</td><td>V" + x.dataVersion + "</td><td>" + (x.completed ? "Documents completed" : S.billed.includes(x.id) ? "Draft generated (counted)" : "In progress") + '</td><td><button class="btn ghost sm" data-id="' + x.id + '" onclick="switchOrder(this.dataset.id)">Open</button></td></tr>').join("")
     + "</table></div></div>";
   return h;
+}
+
+/* ================= guided demo ================= */
+const [, P_DOCS, P_CONFIRM, P_DRAFT] = PAGES;
+const [T_FWD, T_CLI] = ROLES;
+const TOUR_KEY = "yipiao-tour-v3-en";
+const LAND_KEY = "yipiao-landing-seen-v3-en";
+let TOUR = { active: false, hint: "" };
+try { TOUR = Object.assign(TOUR, JSON.parse(sessionStorage.getItem(TOUR_KEY)) || {}); } catch (e) {}
+let LANDING = true;
+try { if (new URLSearchParams(location.search).get("demo") === "1" || sessionStorage.getItem(LAND_KEY)) LANDING = false; } catch (e) {}
+
+function checkedNow(o) { return !!(o.precheck && o.precheck.version === o.dataVersion); }
+function keyDiffKeys(o) { return diffs(o).filter(r => r.key_field).map(r => r.key); }
+function draftCurrent(o) { return !!(o.draft && o.draft.version === o.dataVersion); }
+function canGenerateDraft(o) { return o.docs.length > 0 && checkedNow(o) && keyDiffKeys(o).length === 0; }
+function unappliedKeys(o) {
+  const si = o.docs.find(d => d.id === "si");
+  if (!si) return [];
+  return ["qty", "addr"].filter(k => confirmValid(o, k) && si.fields[k].v !== o.confirmations[k].value);
+}
+function appliedRevision(o) {
+  // Older saved orders identify this action by its version history text.
+  return o.history.find(h => h.fromConfirmation || h.text.startsWith("Updated the shipping instruction from client confirmations ("));
+}
+
+function tourPhase(o) {
+  if (!o.docs.length) return 1;
+  if (!checkedNow(o)) return appliedRevision(o)?.v === o.dataVersion ? 5 : 1;
+  const keys = keyDiffKeys(o);
+  if (keys.length) {
+    const pending = pendingConfirmKeys(o).length;
+    if (pending === keys.length) return 2;
+    return pending ? 3 : 4;
+  }
+  return draftCurrent(o) ? 6 : 5;
+}
+function saveTour() { try { sessionStorage.setItem(TOUR_KEY, JSON.stringify(TOUR)); } catch (e) {} }
+
+function enterWorkbench() {
+  LANDING = false;
+  try { sessionStorage.setItem(LAND_KEY, "1"); } catch (e) {}
+  render();
+  window.scrollTo(0, 0);
+}
+function showLanding() {
+  LANDING = true;
+  try { sessionStorage.removeItem(LAND_KEY); } catch (e) {}
+  TOUR.active = false; saveTour();
+  render();
+}
+function startTour() {
+  const exists = S.orders.find(x => x.id === "YP-20261116-001");
+  if (exists) { const i = S.orders.indexOf(exists); S.orders[i] = caseOrder(); } else S.orders.unshift(caseOrder());
+  S.cur = "YP-20261116-001"; S.role = T_FWD; S.page = P_DOCS;
+  TOUR = { active: true, hint: "The sample starts at V2. The old SI shows 120 cartons and No. 8." };
+  saveTour(); save();
+  enterWorkbench();
+}
+function stopTour() { TOUR.active = false; TOUR.hint = ""; saveTour(); render(); }
+function tourClick(act) {
+  TOUR.hint = "";
+  if (act === "precheck") { S.role = T_FWD; S.page = P_DOCS; doPrecheck(); return; }
+  if (act === "toClient") { setRole(T_CLI); return; }
+  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "Enter 100 cartons and choose the new address (No. 88). Click Confirm this item for each field."; save(); render(); scrollToPage(); return; }
+  if (act === "toFwdDocs") { S.role = T_FWD; go(P_DOCS); return; }
+  if (act === "apply") { S.role = T_FWD; S.page = P_DOCS; applyConfirmations(); return; }
+  if (act === "genDraft") { S.role = T_FWD; S.page = P_DRAFT; genDraft(); return; }
+  if (act === "export") { exportDraft(); return; }
+  if (act === "return") { S.role = T_FWD; S.page = P_DRAFT; save(); render(); $("returnPanel").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+}
+function scrollToPage() { const el = $("page"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+function tourInfo(o) {
+  const p = tourPhase(o);
+  const fwd = S.role === T_FWD;
+  const info = { phase: p, text: "", btns: [] };
+  if (p === 1) {
+    info.text = "Step 1. Pre-check the packing list, invoice, and SI to flag differences field by field.";
+    info.btns.push({ label: "① Run pre-check (V" + o.dataVersion + ")", act: "precheck" });
+  } else if (p === 2) {
+    if (fwd) { info.text = "Pre-check found " + keyDiffKeys(o).length + " key discrepancies. Step 2. Switch to the customer view to confirm those fields."; info.btns.push({ label: "② Switch to customer view →", act: "toClient" }); }
+    else { info.text = "Confirm each disputed field below against the current version V" + o.dataVersion + "."; info.btns.push({ label: "Review disputed fields ↓", act: "needConfirm" }); }
+  } else if (p === 3) {
+    info.text = "One field confirmed. " + pendingConfirmKeys(o).length + " disputed field(s) left to confirm.";
+    if (fwd) info.btns.push({ label: "Switch to customer view →", act: "toClient" }); else info.btns.push({ label: "Continue confirming ↓", act: "needConfirm" });
+  } else if (p === 4) {
+    const un = unappliedKeys(o);
+    if (!fwd) { info.text = "The customer confirmed all disputed fields for this version. Switch back to the forwarder to apply them to the SI and create a new version."; info.btns.push({ label: "Switch to forwarder view →", act: "toFwdDocs" }); }
+    else if (un.length) { info.text = "Step 3. Apply the confirmations to create a new SI version. The confirmations stay on record for the version the customer reviewed."; info.btns.push({ label: "③ Apply confirmations to the SI", act: "apply" }); }
+    else { info.text = "The confirmed values match the SI. Differences remain across documents. Review the source documents and re-check."; info.btns.push({ label: "Review documents →", act: "toFwdDocs" }); }
+  } else if (p === 5) {
+    if (!checkedNow(o)) { info.text = "The confirmations were applied to SI version V" + o.dataVersion + ". Re-check that the documents agree before generating a draft."; info.btns.push({ label: "Re-check (V" + o.dataVersion + ")", act: "precheck" }); }
+    else { info.text = "V" + o.dataVersion + " passed the pre-check. Generate an SI draft for download and submission through your usual channel."; info.btns.push({ label: "③ Generate SI draft", act: "genDraft" }); }
+  } else {
+    info.text = "SI draft V" + o.draft.version + " is ready to download. " + (o.returnCheck?.ok ? "The B/L return matches the submitted version." : "Record a simulated submission to reconcile the B/L return against its snapshot.");
+    info.btns.push({ label: "Download draft (Excel)", act: "export" });
+    info.btns.push({ label: "Continue to submission and B/L return →", act: "return", ghost: true });
+  }
+  return info;
+}
+
+function versionChain(o) {
+  const applied = appliedRevision(o);
+  const confirmed = ["qty", "addr"].filter(k => confirmValid(o, k)).length;
+  const pending = pendingConfirmKeys(o).length;
+  const checked = checkedNow(o);
+  const retOk = o.returnCheck?.ok;
+  const nodes = [
+    { t: "Documents V" + o.dataVersion, d: o.docs.length ? o.docs.length + " documents loaded" : "Awaiting documents", cls: o.docs.length ? "done" : "now" },
+    { t: "Forwarder pre-check", d: checked ? "Key discrepancies: " + keyDiffKeys(o).length : "Awaiting pre-check for current version", cls: checked ? "done" : "" },
+    { t: "Customer confirmation", d: pending ? "Fields to confirm: " + pending : confirmed ? "Confirmed fields: " + confirmed + " (V" + o.dataVersion + ")" : applied ? "Applied confirmations from V" + (applied.v - 1) : "Confirm disputed fields only", cls: pending ? "now" : confirmed || applied ? "done" : "" },
+    { t: "Revised documents", d: applied ? "Updated from confirmations to V" + applied.v : "Awaiting confirmations", cls: applied ? "done" : "" },
+    { t: "SI draft", d: draftCurrent(o) ? "V" + o.draft.version + " available" : "Awaiting draft for current version", cls: draftCurrent(o) ? "done" : "" },
+    { t: "B/L return check", d: retOk ? "Matches submitted snapshot" : o.returnCheck ? "Differences flagged" : "Awaiting simulated return", cls: retOk ? "done" : "" }
+  ];
+  return '<div class="vchain">' + nodes.map((n, i) => '<div class="vnode ' + n.cls + '"><div class="vt">' + n.t + '</div><div class="vd">' + n.d + '</div></div>' + (i < nodes.length - 1 ? '<div class="varrow">→</div>' : "")).join("") + "</div>";
+}
+
+function renderTourBar() {
+  const bar = $("tourBar"); if (!bar) return;
+  if (!TOUR.active) { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  const o = O();
+  const info = tourInfo(o);
+  const steps = [["① Forwarder pre-check", info.phase > 1], ["② Confirm disputed fields", info.phase > 3], ["③ Revised draft", info.phase > 5]];
+  const curIdx = info.phase <= 1 ? 0 : info.phase <= 3 ? 1 : 2;
+  bar.style.display = "";
+  bar.innerHTML = '<div class="tb-top"><div class="tb-steps">' + steps.map((s, i) => '<span class="tb-step' + (s[1] ? " done" : i === curIdx ? " now" : "") + '">' + (s[1] ? "✓ " : "") + s[0] + "</span>").join('<span class="tb-sep">›</span>') + '</div><button class="tb-x" onclick="stopTour()">Exit tour</button></div>'
+    + '<div class="tb-text">' + info.text + "</div>"
+    + (TOUR.hint ? '<div class="tb-hint">' + esc(TOUR.hint) + "</div>" : "")
+    + '<div class="tb-btns">' + info.btns.map(b => '<button class="btn' + (b.ghost ? " ghost" : "") + '" data-a="' + b.act + '" onclick="tourClick(this.dataset.a)">' + b.label + "</button>").join("") + "</div>";
+}
+
+function renderVersionPanel() {
+  const el = $("vcPanel"); if (!el) return;
+  const o = O();
+  el.innerHTML = '<div class="vc-head"><div><b>Shipment version history</b><span class="vc-sub">Confirmations are tied to the version reviewed</span></div>'
+    + '<button class="btn sm ghost" onclick="startTour()">▶ 30-second demo</button></div>' + versionChain(o);
+}
+
+function renderLanding() {
+  const L = $("landing"); if (!L) return;
+  L.style.display = LANDING ? "" : "none";
+  $("appRoot").style.display = LANDING ? "none" : "";
 }
 
 /* ================= render ================= */
@@ -668,6 +897,7 @@ function render() {
   $("roleName").textContent = S.role + (S.role === "Forwarder" ? " (Senyu International Freight)" : " (Senyu Home · Exporter)");
   $("roles").innerHTML = ROLES.map(r => '<button class="' + (S.role === r ? "on" : "") + '" data-r="' + r + '" onclick="setRole(this.dataset.r)">' + r + "</button>").join("") + '<button data-r="" onclick="resetAll()" style="border-color:#fca5a5;color:#b91c1c">Reset demo data</button>';
   $("page").innerHTML = S.page === "Overview" ? pageOverview(o) : S.page === "Documents & Pre-check" ? pageDocs(o) : S.page === "Client Confirmation" ? pageConfirm(o) : S.page === "Draft & Return" ? pageDraft(o) : pagePlan(o);
+  renderTourBar(); renderVersionPanel(); renderLanding();
   $("logBox").innerHTML = o.log.length ? o.log.map(l => '<div><span class="t">' + l.t + "</span>" + esc(l.text) + "</div>").join("") : '<div class="muted">No records yet.</div>';
   $("histBox").innerHTML = o.history.length ? o.history.map(x => '<div><span class="t">' + x.t + "</span>V" + x.v + ": " + esc(x.text) + "</div>").join("") : '<div class="muted">No records yet.</div>';
 }

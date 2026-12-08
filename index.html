@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>一票通办 · 货代单证协同（新版演示）</title>
+<title>一票通办 · 一票版本协同（海运单证演示）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6f9; color: #1f2937; }
@@ -83,14 +83,96 @@
     .cards { grid-template-columns: 1fr 1fr; }
     .grid2 { grid-template-columns: 1fr; }
   }
+  /* ---- landing + 30s tour (v3) ---- */
+  .landing { min-height: 100vh; background: linear-gradient(160deg, #0b1f4b 0%, #143a7a 55%, #1d4ed8 100%); color: #fff; padding: 28px 18px 40px; }
+  .lp { max-width: 1040px; margin: 0 auto; }
+  .lp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
+  .lp-brand { font-size: 22px; font-weight: 800; }
+  .lp-brand small { font-size: 10px; letter-spacing: .14em; opacity: .7; margin-left: 6px; font-weight: 400; }
+  .lp-top a { color: #fff; border: 1px solid rgba(255,255,255,.45); border-radius: 8px; padding: 6px 12px; font-size: 13px; text-decoration: none; }
+  .lp-title { font-size: 46px; line-height: 1.2; font-weight: 800; margin-bottom: 16px; }
+  .lp-lead { font-size: 16px; line-height: 1.85; max-width: 860px; color: #e0e7ff; margin-bottom: 26px; }
+  .lp-flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+  .lp-node { flex: 1; min-width: 150px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 12px 12px; }
+  .lp-node.hl { background: #fff; color: #0b1f4b; border-color: #fff; }
+  .lp-node b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .lp-node span { font-size: 12px; opacity: .8; }
+  .lp-arrow { align-self: center; font-size: 20px; opacity: .8; }
+  .lp-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+  .lp-main { background: #f59e0b; color: #1f2937; font-weight: 700; font-size: 16px; padding: 12px 24px; }
+  .lp-main:hover { background: #d97706; color: #fff; }
+  .lp-cta .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+  .lp-30 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px; }
+  .lp-s { background: rgba(255,255,255,.95); color: #1f2937; border-radius: 12px; padding: 14px 16px; }
+  .lp-s .n { font-size: 12px; color: #2563eb; font-weight: 700; margin-bottom: 4px; }
+  .lp-s b { display: block; font-size: 15px; margin-bottom: 6px; }
+  .lp-s span { font-size: 12.5px; color: #4b5563; line-height: 1.65; }
+  .lp-foot { font-size: 12px; line-height: 1.7; color: #c7d2fe; border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; }
+  .vc-panel { background: #fff; border: 1px solid #dbeafe; border-left: 4px solid #2563eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .vc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+  .vc-sub { color: #4b5563; font-size: 12.5px; margin-left: 10px; }
+  .vchain { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; }
+  .vnode { flex: 1; min-width: 120px; border-radius: 10px; padding: 9px 10px; background: #f3f4f6; border: 1px solid #e5e7eb; }
+  .vnode.done { background: #ecfdf5; border-color: #a7f3d0; }
+  .vnode.now { background: #eff6ff; border-color: #93c5fd; }
+  .vnode .vt { font-size: 13px; font-weight: 700; }
+  .vnode.done .vt::before { content: "✓ "; color: #059669; }
+  .vnode .vd { font-size: 11.5px; color: #6b7280; margin-top: 3px; line-height: 1.5; }
+  .varrow { align-self: center; color: #9ca3af; }
+  .tourbar { position: sticky; top: 0; z-index: 40; background: #0b1f4b; color: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(11,31,75,.25); }
+  .tb-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tb-step { font-size: 12.5px; padding: 3px 10px; border-radius: 14px; background: rgba(255,255,255,.1); }
+  .tb-step.now { background: #f59e0b; color: #1f2937; font-weight: 700; }
+  .tb-step.done { background: #065f46; }
+  .tb-sep { margin: 0 4px; opacity: .6; }
+  .tb-x { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+  .tb-text { font-size: 14px; line-height: 1.6; margin: 9px 0; }
+  .tb-hint { font-size: 12.5px; background: rgba(245,158,11,.2); border: 1px solid rgba(245,158,11,.5); border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; }
+  .tb-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tb-btns .btn { background: #f59e0b; color: #1f2937; font-weight: 700; }
+  .tb-btns .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+  @media (max-width: 860px) {
+    .lp-title { font-size: 32px; }
+    .lp-30 { grid-template-columns: 1fr; }
+    .lp-arrow, .varrow { display: none; }
+  }
+  #page, #returnPanel { scroll-margin-top: 170px; }
 </style>
 </head>
 <body>
-<div class="app">
+<div id="landing" class="landing">
+  <div class="lp">
+    <div class="lp-top"><span class="lp-brand">一票通办 <small>FREIGHT FORWARDER DOCUMENTS</small></span><a href="./index-en.html">English</a></div>
+    <h1 class="lp-title">货代单证工具</h1>
+    <p class="lp-lead">围绕同一票货，货代先预检三份单证、把差异定位到字段；出口企业只确认有争议的几项，确认绑定具体版本；货代据此生成可下载、可沿原渠道继续办理的新版装运指示草稿；船公司返回的提单草稿再与已提交版本对账。</p>
+    <div class="lp-flow">
+      <div class="lp-node"><b>装箱单 · 发票 · 装运指示</b><span>客户提供的多份资料</span></div>
+      <div class="lp-arrow">→</div>
+      <div class="lp-node hl"><b>货代预检</b><span>差异定位到字段</span></div>
+      <div class="lp-arrow">→</div>
+      <div class="lp-node hl"><b>客户只确认争议项</b><span>确认绑定版本</span></div>
+      <div class="lp-arrow">→</div>
+      <div class="lp-node hl"><b>新版草稿</b><span>可下载 · 可继续办理</span></div>
+      <div class="lp-arrow">→</div>
+      <div class="lp-node"><b>提单回件核对</b><span>与提交版本对账</span></div>
+    </div>
+    <div class="lp-cta">
+      <button class="btn lp-main" onclick="startTour()">▶ 开始 30 秒演示</button>
+      <button class="btn ghost" onclick="enterWorkbench()">进入工作台（自由操作）</button>
+    </div>
+    <div class="lp-30">
+      <div class="lp-s"><div class="n">① 约 10 秒</div><b>货代预检</b><span>装箱单/发票 100 箱、地址 88 号；旧装运指示 120 箱、8 号 → 标出 2 项关键差异</span></div>
+      <div class="lp-s"><div class="n">② 约 10 秒</div><b>客户只确认争议项</b><span>切换到出口企业视角，逐项确认 100 箱与 88 号，确认绑定版本</span></div>
+      <div class="lp-s"><div class="n">③ 约 10 秒</div><b>看见新版草稿</b><span>货代按确认更新至 V3 → 复检 → 导出 Excel 草稿 → 核对模拟提单回件</span></div>
+    </div>
+    <div class="lp-foot">演示说明：内置示例字段，样例航线为安特卫普 → 上海，属境外发货方至中国收货方的单证协同示例，不是中国出口业务实测。数据保存在本机浏览器，角色切换用于一人演示双方，不支持跨设备真实协作。提交仅在本机记录，提单回件使用内置样例。</div>
+  </div>
+</div>
+<div class="app" id="appRoot">
   <aside class="side">
-    <div class="brand">一票通办<small>ONE SHIPMENT. ONE SPACE.</small></div>
+    <div class="brand">一票通办<small>FREIGHT FORWARDER DOCUMENTS</small></div>
     <div class="nav" id="nav"></div>
-    <div class="note">新版演示：以货代操作员处理一票单证为主线。角色切换保留，方便一人演示双方。邀请码进入指定货单的确认页；目前为本地演示，不支持跨设备真实协作。</div>
+    <div class="note"><b>一票版本协同</b>：货代预检 → 客户只确认争议项 → 导出新版草稿 → 提单回件核对。角色切换和邀请码仅在本机浏览器内使用。</div>
   </aside>
   <main class="main">
     <div class="headbar">
@@ -99,12 +181,16 @@
         <div class="sub" id="hSub">导入资料、运行预检、客户确认争议项、生成可继续办理的草稿。</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" onclick="showLanding()">← 首页</button>
+        <button class="btn ghost" onclick="startTour()">▶ 30 秒演示</button>
         <button class="btn ghost" onclick="openJoin()">邀请码加入</button>
         <button class="btn ghost" onclick="openNew()">＋ 新建货单</button>
         <button class="btn ghost" onclick="loadCase(true)">载入案例</button>
       <a class="btn ghost" href="./index-en.html" style="text-decoration:none">English</a>
       </div>
     </div>
+    <div class="tourbar" id="tourBar" style="display:none"></div>
+    <div class="vc-panel" id="vcPanel"></div>
     <div class="cards" id="cards"></div>
     <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <div style="font-size:13px"><span style="color:#6b7280">当前入口：</span><b id="roleName"></b><span style="color:#9ca3af">（切换只换视角，本票数据保留）</span></div>
@@ -237,7 +323,7 @@ if (!S.orders || !S.orders.length) S = freshState();
 function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
 function O() { return S.orders.find(x => x.id === S.cur) || S.orders[0]; }
 function log(text) { O().log.unshift({ t: nowStr(), text: text }); }
-function hist(text) { O().history.unshift({ v: O().dataVersion, t: nowStr(), text: text }); }
+function hist(text, fromConfirmation = false) { O().history.unshift({ v: O().dataVersion, t: nowStr(), text, fromConfirmation }); }
 
 /* ================= precheck engine (data-driven) ================= */
 function runPrecheck(order) {
@@ -370,19 +456,19 @@ function clientConfirm(key) {
 }
 function applyConfirmations() {
   const o = O(); const si = o.docs.find(d => d.id === "si"); if (!si) return;
-  let changed = [];
-  ["qty", "addr"].forEach(k => {
-    const c = o.confirmations[k];
-    if (c && c.status === "有效" && si.fields[k].v !== c.value) { si.fields[k].v = c.value; changed.push(FIELDS.find(f => f.key === k).label); }
+  const changed = unappliedKeys(o).map(k => {
+    si.fields[k].v = o.confirmations[k].value;
+    return FIELDS.find(f => f.key === k).label;
   });
   if (!changed.length) { toast("没有可应用的确认结果"); return; }
   o.dataVersion++; o.precheck = null;
-  hist("按客户确认结果更新装运指示（" + changed.join("、") + "），资料版本升至 V" + o.dataVersion);
+  hist("按客户确认结果更新装运指示（" + changed.join("、") + "），资料版本升至 V" + o.dataVersion, true);
   log("货代按确认结果更新装运指示：" + changed.join("、"));
   save(); render(); toast("装运指示已更新至 V" + o.dataVersion + "，请重新运行预检确认一致");
 }
 function genDraft() {
   const o = O();
+  if (!canGenerateDraft(o)) return;
   const ef = effectiveFields(o);
   o.draft = { version: o.dataVersion, at: nowStr(), fields: ef };
   if (!S.billed.includes(o.id)) S.billed.push(o.id);
@@ -415,7 +501,7 @@ function recordSubmit() {
   const o = O();
   o.submissions.push({ t: nowStr(), version: o.draft.version, snapshot: Object.assign({}, o.draft.fields) });
   o.returnDoc = null; o.returnCheck = null;
-  log("货代记录提交：已将 V" + o.draft.version + " 草稿沿原渠道提交至船公司，进入等待回件");
+  log("货代记录模拟提交：已保存 V" + o.draft.version + " 草稿快照，等待核对模拟回件");
   save(); render(); toast("已记录提交，等待回件");
 }
 function loadReturn(kind) {
@@ -494,7 +580,6 @@ function pageOverview(o) {
     + '<tr><th>路线</th><td>' + esc(o.from) + " → " + esc(o.to) + '</td><th>资料截止</th><td>' + esc(o.deadline) + '</td></tr>'
     + '<tr><th>发货人</th><td>' + esc(o.shipper || "—") + '</td><th>收货人</th><td>' + esc(o.consignee || "—") + '</td></tr>'
     + '<tr><th>货物</th><td>' + esc(o.cargo) + '</td><th>当前资料版本</th><td>V' + o.dataVersion + '</td></tr></table></div></div>';
-  h += '<div class="panel"><h3>后续扩展<span class="tag">不参与首阶段完成判定</span></h3><p class="muted">船公司反馈已并入「草稿与回件」的提交与回件模块。买家确认、地方物流提货安排属于后续扩展：首阶段只判定单证准备与核对是否完成，不要求买家与地方物流参与。</p></div>';
   h += '<div class="panel"><h3>沟通留言<span class="tag">可保留，不作为主展示内容，也不能代替业务确认</span></h3>'
     + (o.msgs.length ? o.msgs.map(m => '<div style="font-size:13px;padding:5px 0;border-bottom:1px dashed #eef0f3"><b>' + esc(m.role) + '</b> <span style="color:#9ca3af">' + m.t + "</span>：" + esc(m.text) + "</div>").join("") : '<p class="muted">暂无留言。</p>')
     + '<div style="display:flex;gap:8px;margin-top:10px"><input type="text" id="msgInput" placeholder="输入留言（不产生业务效力）"><button class="btn ghost" onclick="postMsg()">发送</button></div></div>';
@@ -531,7 +616,7 @@ function pageDocs(o) {
   else if (o.precheck.version !== o.dataVersion) h += '<div class="warnbox" style="margin-top:10px">资料已升至 V' + o.dataVersion + "，下方为 V" + o.precheck.version + " 的旧结果，请重新运行预检。</div>" + precheckTable(o);
   else h += precheckTable(o);
   h += "</div>";
-  const appl = ["qty", "addr"].filter(k => confirmValid(o, k) && o.docs.find(d => d.id === "si") && o.docs.find(d => d.id === "si").fields[k].v !== o.confirmations[k].value);
+  const appl = unappliedKeys(o);
   if (S.role === "货代" && appl.length) h += '<div class="panel"><div class="okbox" style="margin-bottom:10px">客户已确认：' + appl.map(k => FIELDS.find(f => f.key === k).label + " = " + esc(o.confirmations[k].value)).join("；") + '。可一键写入装运指示，生成新版资料。</div><button class="btn" onclick="applyConfirmations()">按确认结果更新装运指示</button></div>';
   return h;
 }
@@ -555,7 +640,7 @@ function confirmItemHtml(o, key) {
   else h += '<div class="q">收货人地址发生变化：' + orig + '。请确认新地址是否用于本票单证。</div><div class="orig">原文依据 — ' + orig + '</div>';
   if (valid) {
     h += '<p style="font-size:13px">✅ 已确认：<b>' + esc(c.value) + '</b>｜依据：' + esc(c.basis) + '<br><span class="muted">确认人：' + c.by + "｜时间：" + c.at + "｜绑定资料版本：V" + c.dataVersion + "</span></p>";
-  } else if (c && c.status === "已失效") {
+  } else if (c) {
     h += '<div class="warnbox">此前的确认已失效（资料已修改或版本已变更），请重新确认。</div>';
   }
   if (S.role === "出口企业" && !valid) {
@@ -598,7 +683,7 @@ function pageConfirm(o) {
 function pageDraft(o) {
   let h = '<div class="panel"><h3>草稿生成与下载</h3>';
   const bl = blockers(o);
-  const canDraft = o.docs.length && o.precheck && o.precheck.version === o.dataVersion && diffs(o).filter(r => r.key_field).length === 0;
+  const canDraft = canGenerateDraft(o);
   if (!canDraft) h += '<div class="blocker">尚不能生成草稿：关键差异未解决或当前版本未完成预检，不能进入可提交状态。请先在「资料与预检」「客户确认」处理阻塞问题。</div>';
   else if (S.role === "货代") h += '<button class="btn" onclick="genDraft()">' + (o.draft && o.draft.version === o.dataVersion ? "重新生成草稿" : "生成装运指示草稿") + "</button>";
   if (o.draft) {
@@ -608,10 +693,10 @@ function pageDraft(o) {
     if (o.draft.version !== o.dataVersion) h += '<div class="warnbox" style="margin-top:10px">资料已升至 V' + o.dataVersion + "，此草稿为旧版本，请重新生成后再提交。</div>";
   }
   h += "</div>";
-  h += '<div class="panel"><h3>提交与回件<span class="tag">船公司反馈并入此模块，用模拟回件展示</span></h3>';
+  h += '<div class="panel" id="returnPanel"><h3>提交与回件<span class="tag">船公司反馈并入此模块，用模拟回件展示</span></h3>';
   if (!o.submissions.length) {
     h += '<p class="muted" style="margin-bottom:10px">尚未记录提交。提交沿货代原有渠道进行，本页只记录提交事实与版本。</p>';
-    if (S.role === "货代") h += '<button class="btn" ' + (o.draft && o.draft.version === o.dataVersion ? 'onclick="recordSubmit()"' : "disabled") + ">记录提交（提交当前草稿）</button>" + (o.draft && o.draft.version === o.dataVersion ? "" : '<p class="muted" style="margin-top:8px">需先生成当前版本草稿。</p>');
+    if (S.role === "货代") h += '<button class="btn" ' + (o.draft && o.draft.version === o.dataVersion ? 'onclick="recordSubmit()"' : "disabled") + ">记录模拟提交</button>" + (o.draft && o.draft.version === o.dataVersion ? "" : '<p class="muted" style="margin-top:8px">需先生成当前版本草稿。</p>');
   } else {
     const sub = o.submissions[o.submissions.length - 1];
     h += '<div class="okbox">已提交：' + sub.t + "｜提交版本 V" + sub.version + "｜件数 " + esc(sub.snapshot.qty) + "｜地址 " + esc(sub.snapshot.addr) + "</div>";
@@ -641,11 +726,155 @@ function pagePlan(o) {
     + '<div class="card"><div class="k">已处理票数</div><div class="v">' + used + ' 票</div><div class="d">生成草稿即计入，同票重检不重复扣票</div></div>'
     + '<div class="card"><div class="k">剩余额度</div><div class="v">' + left + ' 票</div><div class="d">本月模拟用量</div></div>'
     + '<div class="card"><div class="k">额外人工服务</div><div class="v" style="font-size:14px">另行报价</div><div class="d">超出套餐的人工复核按单沟通报价</div></div></div>';
-  h += '<p class="muted">计费口径：一票从生成首份草稿起计 1 票；同票范围内的重新预检、重新导出、回件核对均不重复扣票。本页订单与用量均为模拟数据。</p></div>';
+  h += '<p class="muted">定价假设按每票节省的处理时间与减少差错返工的成本评估。计费口径：一票从生成首份草稿起计 1 票；同票范围内的重新预检、重新导出、回件核对均不重复扣票。本页订单与用量均为模拟数据。</p></div>';
   h += '<div class="panel"><h3>本账号货单（模拟）</h3><div class="tblwrap"><table><tr><th>货单号</th><th>名称</th><th>资料版本</th><th>状态</th><th></th></tr>'
     + S.orders.map(x => "<tr><td>" + x.id + "</td><td>" + esc(x.name) + "</td><td>V" + x.dataVersion + "</td><td>" + (x.completed ? "资料流程完成" : S.billed.includes(x.id) ? "已生成草稿（计票）" : "处理中") + '</td><td><button class="btn ghost sm" data-id="' + x.id + '" onclick="switchOrder(this.dataset.id)">打开</button></td></tr>').join("")
     + "</table></div></div>";
   return h;
+}
+
+/* ================= guided demo ================= */
+const [, P_DOCS, P_CONFIRM, P_DRAFT] = PAGES;
+const [T_FWD, T_CLI] = ROLES;
+const TOUR_KEY = "yipiao-tour-v3";
+const LAND_KEY = "yipiao-landing-seen-v3";
+let TOUR = { active: false, hint: "" };
+try { TOUR = Object.assign(TOUR, JSON.parse(sessionStorage.getItem(TOUR_KEY)) || {}); } catch (e) {}
+let LANDING = true;
+try { if (new URLSearchParams(location.search).get("demo") === "1" || sessionStorage.getItem(LAND_KEY)) LANDING = false; } catch (e) {}
+
+function checkedNow(o) { return !!(o.precheck && o.precheck.version === o.dataVersion); }
+function keyDiffKeys(o) { return diffs(o).filter(r => r.key_field).map(r => r.key); }
+function draftCurrent(o) { return !!(o.draft && o.draft.version === o.dataVersion); }
+function canGenerateDraft(o) { return o.docs.length > 0 && checkedNow(o) && keyDiffKeys(o).length === 0; }
+function unappliedKeys(o) {
+  const si = o.docs.find(d => d.id === "si");
+  if (!si) return [];
+  return ["qty", "addr"].filter(k => confirmValid(o, k) && si.fields[k].v !== o.confirmations[k].value);
+}
+function appliedRevision(o) {
+  // Older saved orders identify this action by its version history text.
+  return o.history.find(h => h.fromConfirmation || h.text.startsWith("按客户确认结果更新装运指示（"));
+}
+
+function tourPhase(o) {
+  if (!o.docs.length) return 1;
+  if (!checkedNow(o)) return appliedRevision(o)?.v === o.dataVersion ? 5 : 1;
+  const keys = keyDiffKeys(o);
+  if (keys.length) {
+    const pending = pendingConfirmKeys(o).length;
+    if (pending === keys.length) return 2;
+    return pending ? 3 : 4;
+  }
+  return draftCurrent(o) ? 6 : 5;
+}
+function saveTour() { try { sessionStorage.setItem(TOUR_KEY, JSON.stringify(TOUR)); } catch (e) {} }
+
+function enterWorkbench() {
+  LANDING = false;
+  try { sessionStorage.setItem(LAND_KEY, "1"); } catch (e) {}
+  render();
+  window.scrollTo(0, 0);
+}
+function showLanding() {
+  LANDING = true;
+  try { sessionStorage.removeItem(LAND_KEY); } catch (e) {}
+  TOUR.active = false; saveTour();
+  render();
+}
+function startTour() {
+  const exists = S.orders.find(x => x.id === "YP-20261116-001");
+  if (exists) { const i = S.orders.indexOf(exists); S.orders[i] = caseOrder(); } else S.orders.unshift(caseOrder());
+  S.cur = "YP-20261116-001"; S.role = T_FWD; S.page = P_DOCS;
+  TOUR = { active: true, hint: "演示从初始案例重新开始（V2：旧装运指示 120 箱 / 8 号）。" };
+  saveTour(); save();
+  enterWorkbench();
+}
+function stopTour() { TOUR.active = false; TOUR.hint = ""; saveTour(); render(); }
+function tourClick(act) {
+  TOUR.hint = "";
+  if (act === "precheck") { S.role = T_FWD; S.page = P_DOCS; doPrecheck(); return; }
+  if (act === "toClient") { setRole(T_CLI); return; }
+  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "请在下方争议项中选择/填写确认内容，再点「确认此项」。演示建议：件数 100 箱；地址选「新地址（商业发票）」88 号。"; save(); render(); scrollToPage(); return; }
+  if (act === "toFwdDocs") { S.role = T_FWD; go(P_DOCS); return; }
+  if (act === "apply") { S.role = T_FWD; S.page = P_DOCS; applyConfirmations(); return; }
+  if (act === "genDraft") { S.role = T_FWD; S.page = P_DRAFT; genDraft(); return; }
+  if (act === "export") { exportDraft(); return; }
+  if (act === "return") { S.role = T_FWD; S.page = P_DRAFT; save(); render(); $("returnPanel").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+}
+function scrollToPage() { const el = $("page"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+function tourInfo(o) {
+  const p = tourPhase(o);
+  const fwd = S.role === T_FWD;
+  const info = { phase: p, text: "", btns: [] };
+  if (p === 1) {
+    info.text = "第 1 步 · 货代预检：把装箱单、发票、装运指示放在同一票里逐字段比对，差异定位到字段。";
+    info.btns.push({ label: "① 运行预检（V" + o.dataVersion + "）", act: "precheck" });
+  } else if (p === 2) {
+    if (fwd) { info.text = "预检完成：发现 " + keyDiffKeys(o).length + " 项关键差异。第 2 步 · 切到出口企业，客户只确认这几项争议，不必重填整张表。"; info.btns.push({ label: "② 切换到客户视角 →", act: "toClient" }); }
+    else { info.text = "你是出口企业：下面只有争议项。逐项确认，每项确认都会绑定当前版本 V" + o.dataVersion + "。"; info.btns.push({ label: "去确认争议项 ↓", act: "needConfirm" }); }
+  } else if (p === 3) {
+    info.text = "已确认一项，还剩 " + pendingConfirmKeys(o).length + " 项争议待客户确认。";
+    if (fwd) info.btns.push({ label: "切换到客户视角 →", act: "toClient" }); else info.btns.push({ label: "继续确认 ↓", act: "needConfirm" });
+  } else if (p === 4) {
+    const un = unappliedKeys(o);
+    if (!fwd) { info.text = "客户已确认全部争议项，确认已绑定版本。切回货代，把确认结果写入装运指示，形成新版。"; info.btns.push({ label: "切回货代视角 →", act: "toFwdDocs" }); }
+    else if (un.length) { info.text = "第 3 步 · 按客户确认更新装运指示，形成新版资料（资料版本 +1；确认记录留档）。"; info.btns.push({ label: "③ 按确认结果更新装运指示", act: "apply" }); }
+    else { info.text = "已确认的值与装运指示一致，但资料间仍有差异。请核对原始资料后再复检。"; info.btns.push({ label: "查看资料 →", act: "toFwdDocs" }); }
+  } else if (p === 5) {
+    if (!checkedNow(o)) { info.text = "装运指示已按确认更新至 V" + o.dataVersion + "。重新预检，确认各资料一致后才能生成草稿。"; info.btns.push({ label: "重新运行预检（V" + o.dataVersion + "）", act: "precheck" }); }
+    else { info.text = "V" + o.dataVersion + " 预检通过：关键字段一致。生成可下载、可继续办理的装运指示草稿。"; info.btns.push({ label: "③ 生成装运指示草稿", act: "genDraft" }); }
+  } else {
+    info.text = "装运指示草稿 V" + o.draft.version + " 可下载。" + (o.returnCheck?.ok ? "提单回件与已提交版本一致。" : "记录模拟提交后，可将提单回件与提交快照核对。");
+    info.btns.push({ label: "下载草稿（Excel）", act: "export" });
+    info.btns.push({ label: "继续：提交与回件核对 →", act: "return", ghost: true });
+  }
+  return info;
+}
+
+function versionChain(o) {
+  const applied = appliedRevision(o);
+  const confirmed = ["qty", "addr"].filter(k => confirmValid(o, k)).length;
+  const pending = pendingConfirmKeys(o).length;
+  const checked = checkedNow(o);
+  const retOk = o.returnCheck?.ok;
+  const nodes = [
+    { t: "资料 V" + o.dataVersion, d: o.docs.length ? "已载入 " + o.docs.length + " 份资料" : "待导入资料", cls: o.docs.length ? "done" : "now" },
+    { t: "货代预检", d: checked ? "关键差异 " + keyDiffKeys(o).length + " 项" : "等待当前版本预检", cls: checked ? "done" : "" },
+    { t: "客户确认", d: pending ? "待确认 " + pending + " 项" : confirmed ? "已确认 " + confirmed + " 项（V" + o.dataVersion + "）" : applied ? "已引用 V" + (applied.v - 1) + " 的确认" : "仅确认争议字段", cls: pending ? "now" : confirmed || applied ? "done" : "" },
+    { t: "新版资料", d: applied ? "按确认更新至 V" + applied.v : "待应用确认", cls: applied ? "done" : "" },
+    { t: "装运指示草稿", d: draftCurrent(o) ? "V" + o.draft.version + " 可下载" : "待生成当前版本草稿", cls: draftCurrent(o) ? "done" : "" },
+    { t: "提单回件核对", d: retOk ? "与提交快照一致" : o.returnCheck ? "已标出差异" : "等待模拟回件", cls: retOk ? "done" : "" }
+  ];
+  return '<div class="vchain">' + nodes.map((n, i) => '<div class="vnode ' + n.cls + '"><div class="vt">' + n.t + '</div><div class="vd">' + n.d + '</div></div>' + (i < nodes.length - 1 ? '<div class="varrow">→</div>' : "")).join("") + "</div>";
+}
+
+function renderTourBar() {
+  const bar = $("tourBar"); if (!bar) return;
+  if (!TOUR.active) { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  const o = O();
+  const info = tourInfo(o);
+  const steps = [["① 货代预检", info.phase > 1], ["② 客户只确认争议项", info.phase > 3], ["③ 新版草稿", info.phase > 5]];
+  const curIdx = info.phase <= 1 ? 0 : info.phase <= 3 ? 1 : 2;
+  bar.style.display = "";
+  bar.innerHTML = '<div class="tb-top"><div class="tb-steps">' + steps.map((s, i) => '<span class="tb-step' + (s[1] ? " done" : i === curIdx ? " now" : "") + '">' + (s[1] ? "✓ " : "") + s[0] + "</span>").join('<span class="tb-sep">›</span>') + '</div><button class="tb-x" onclick="stopTour()">退出导览</button></div>'
+    + '<div class="tb-text">' + info.text + "</div>"
+    + (TOUR.hint ? '<div class="tb-hint">' + esc(TOUR.hint) + "</div>" : "")
+    + '<div class="tb-btns">' + info.btns.map(b => '<button class="btn' + (b.ghost ? " ghost" : "") + '" data-a="' + b.act + '" onclick="tourClick(this.dataset.a)">' + b.label + "</button>").join("") + "</div>";
+}
+
+function renderVersionPanel() {
+  const el = $("vcPanel"); if (!el) return;
+  const o = O();
+  el.innerHTML = '<div class="vc-head"><div><b>一票版本协同</b><span class="vc-sub">确认记录绑定所核对的资料版本</span></div>'
+    + '<button class="btn sm ghost" onclick="startTour()">▶ 30 秒演示</button></div>' + versionChain(o);
+}
+
+function renderLanding() {
+  const L = $("landing"); if (!L) return;
+  L.style.display = LANDING ? "" : "none";
+  $("appRoot").style.display = LANDING ? "none" : "";
 }
 
 /* ================= render ================= */
@@ -668,6 +897,7 @@ function render() {
   $("roleName").textContent = S.role + (S.role === "货代" ? "（森屿国际货运）" : "（森屿家居 · 出口企业）");
   $("roles").innerHTML = ROLES.map(r => '<button class="' + (S.role === r ? "on" : "") + '" data-r="' + r + '" onclick="setRole(this.dataset.r)">' + r + "</button>").join("") + '<button data-r="" onclick="resetAll()" style="border-color:#fca5a5;color:#b91c1c">重置演示数据</button>';
   $("page").innerHTML = S.page === "一票总览" ? pageOverview(o) : S.page === "资料与预检" ? pageDocs(o) : S.page === "客户确认" ? pageConfirm(o) : S.page === "草稿与回件" ? pageDraft(o) : pagePlan(o);
+  renderTourBar(); renderVersionPanel(); renderLanding();
   $("logBox").innerHTML = o.log.length ? o.log.map(l => '<div><span class="t">' + l.t + "</span>" + esc(l.text) + "</div>").join("") : '<div class="muted">暂无记录。</div>';
   $("histBox").innerHTML = o.history.length ? o.history.map(x => '<div><span class="t">' + x.t + "</span>V" + x.v + "：" + esc(x.text) + "</div>").join("") : '<div class="muted">暂无记录。</div>';
 }
