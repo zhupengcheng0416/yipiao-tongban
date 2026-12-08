@@ -157,7 +157,7 @@
       <button class="btn ghost" onclick="openJoin()">Join with invite code</button>
       <button class="btn ghost" onclick="startTour()">30-second quick guide</button>
     </div>
-    <div class="lp-foot">Prepare and reconcile freight documents with a Shanghai → Antwerp FCL furniture sample. Orders and submission records are stored in this browser. Invite codes work within this browser and B/L returns are simulated. Carrier connectivity and payments are outside the tool’s scope.</div>
+    <div class="lp-foot">The Antwerp → Shanghai FCL furniture sample follows the Nov 16 master business plan and illustrates a shipment from an overseas shipper to a Chinese consignee. It is separate from the China-export pilot configuration. Orders and submission records are stored in this browser. Invite codes work within this browser and B/L returns are simulated. Carrier connectivity and payments are outside the tool’s scope.</div>
   </div>
 </div>
 <div class="app" id="appRoot">
@@ -275,8 +275,8 @@ const FIELDS = [
   { key: "addr", label: "Consignee address", key_field: true },
   { key: "marks", label: "Shipping marks", key_field: false }
 ];
-const ADDR_NEW = "Meir 88, 2000 Antwerp, Belgium";
-const ADDR_OLD = "Meir 8, 2000 Antwerp, Belgium";
+const ADDR_NEW = "88 Lingang Avenue, Pudong New Area, Shanghai, China";
+const ADDR_OLD = "8 Lingang Avenue, Pudong New Area, Shanghai, China";
 const LS_KEY = "yipiao-v2-en";
 
 function sampleDocs() {
@@ -291,9 +291,9 @@ function sampleDocs() {
 }
 function caseOrder() {
   return {
-    id: "YP-20261116-001", name: "Tables and chairs export · Shanghai-Antwerp", from: "Shanghai", to: "Antwerp",
-    cargo: "Tables and chairs", bookingNo: "OL-SHA-20261120-001", shipper: "Shanghai Yongtong Furniture Co., Ltd.",
-    consignee: "Nord Living BV", deadline: "2026-11-19 18:00", invite: "YP16A2B8",
+    id: "YP-20261116-001", name: "FCL tables and chairs · Antwerp → Shanghai", from: "Antwerp", to: "Shanghai",
+    cargo: "Tables and chairs", bookingNo: "OL-ANR-20261120-001", shipper: "Nord Living BV",
+    consignee: "Shanghai Yongtong Furniture Co., Ltd.", deadline: "2026-11-19 18:00", invite: "YP16A2B8",
     dataVersion: 2, docs: sampleDocs(), precheck: null, confirmations: {}, confirmRequested: false,
     draft: null, submissions: [], amendments: [], returnDoc: null, returnCheck: null, completed: false,
     msgs: [], log: [{ t: "11/16 09:12", text: "Forwarder created the order and imported 3 sample documents (packing list, commercial invoice, shipping instruction draft)" }],
@@ -335,6 +335,13 @@ for (const order of S.orders) {
   if (!/^YP[A-Z0-9]{6}$/.test(order.invite)) order.invite = newInviteCode();
 }
 function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+const legacyCaseIndex = S.orders.findIndex(order =>
+  order.id === "YP-20261116-001" && order.from === "Shanghai" && order.to === "Antwerp"
+);
+if (legacyCaseIndex !== -1) {
+  S.orders[legacyCaseIndex] = caseOrder();
+  save();
+}
 function O() { return S.orders.find(x => x.id === S.cur) || S.orders[0]; }
 function log(text) { O().log.unshift({ t: nowStr(), text: text }); }
 function hist(text, fromConfirmation = false) { O().history.unshift({ v: O().dataVersion, t: nowStr(), text, fromConfirmation }); }
@@ -588,7 +595,7 @@ function loadCase(manual) {
   selectCase(manual);
   if (manual) { S.role = T_FWD; S.page = P_DOCS; }
   if (manual) log("Loaded the sample case");
-  save(); render(); if (manual) toast("Sample case loaded: Shanghai to Antwerp, 100 cartons of tables and chairs");
+  save(); render(); if (manual) toast("Sample case loaded: Antwerp to Shanghai, 100 cartons of tables and chairs");
 }
 function resetAll() {
   $("modalRoot").innerHTML = '<div class="modalwrap"><div class="modal"><h3>Reset local data?</h3><p class="muted" style="margin-bottom:16px">This clears all orders and records stored in this browser and restores the initial sample case.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" data-modal-primary onclick="doReset()">Confirm reset</button></div></div></div>';
@@ -912,7 +919,7 @@ function tourClick(act) {
   TOUR.hint = "";
   if (act === "precheck") { S.role = T_FWD; S.page = P_DOCS; doPrecheck(); return; }
   if (act === "toClient") { setRole(T_CLI); return; }
-  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "Enter 100 cartons, select Meir 88 from the commercial invoice, and provide a reason for each confirmation."; save(); render(); scrollToPage(); return; }
+  if (act === "needConfirm") { S.role = T_CLI; S.page = P_CONFIRM; TOUR.hint = "Enter 100 cartons, select 88 Lingang Avenue from the commercial invoice, and provide a reason for each confirmation."; save(); render(); scrollToPage(); return; }
   if (act === "toFwdDocs") { S.role = T_FWD; go(P_DOCS); return; }
   if (act === "apply") { S.role = T_FWD; S.page = P_DOCS; applyConfirmations(); return; }
   if (act === "genDraft") { S.role = T_FWD; S.page = P_DRAFT; genDraft(); return; }

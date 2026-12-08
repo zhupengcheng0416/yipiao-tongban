@@ -18,6 +18,9 @@ const browser = await puppeteer.launch({
 
 try {
   for (const file of ['index.html', 'index-en.html']) {
+    const cn = file === 'index.html';
+    const newAddress = cn ? '上海市浦东新区临港大道 88 号' : '88 Lingang Avenue, Pudong New Area, Shanghai, China';
+    const oldAddress = cn ? '上海市浦东新区临港大道 8 号' : '8 Lingang Avenue, Pudong New Area, Shanghai, China';
     const url = new URL('../' + file, import.meta.url);
     const scripts = [...readFileSync(url, 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)];
     for (const [, script] of scripts) {
@@ -65,6 +68,26 @@ try {
       currentSubmission: currentSubmission(O())
     }));
     await page.goto(url.href);
+    await page.evaluate(() => {
+      const sample = O();
+      [sample.from, sample.to] = [sample.to, sample.from];
+      sample.docs.find(doc => doc.id === 'ci').fields.addr.v = 'Legacy sample address';
+      sample.submissions = [{ version: 3 }];
+      S.orders.push(blankOrder('YP-LEGACY-BLANK', { name: 'Saved blank order' }));
+      save();
+    });
+    await page.reload();
+    const migrated = (await snapshot()).order;
+    assert.match(migrated.from, /Antwerp/);
+    assert.match(migrated.to, /Shanghai/);
+    assert.equal(migrated.docs.find(doc => doc.id === 'ci').fields.addr.v, newAddress);
+    assert.equal(migrated.docs.find(doc => doc.id === 'si').fields.addr.v, oldAddress);
+    assert.deepEqual(migrated.submissions, []);
+    assert.equal(await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem(LS_KEY));
+      return saved.orders.some(order => order.id === 'YP-LEGACY-BLANK')
+        && saved.orders.find(order => order.id === O().id).from === O().from;
+    }), true);
     await page.click('.lp-main');
     await page.click('#appRoot button[onclick="loadCase(true)"]');
     await click('doPrecheck()');
@@ -86,7 +109,7 @@ try {
     await page.type('#cf_qty', '100');
     await page.type('#cf_qty_basis', 'Packing list and invoice');
     await page.click('#page button[data-k="qty"]');
-    await page.click('input[name="cf_addr"][value^="Meir 88"]');
+    await page.click('input[name="cf_addr"][value="' + newAddress + '"]');
     await page.type('#cf_addr_basis', 'Consignee written address update');
     await page.click('#page button[data-k="addr"]');
     assert.deepEqual((await snapshot()).pending, []);
@@ -114,7 +137,8 @@ try {
     const [xlsx] = readdirSync(downloadDir).filter(name => name.endsWith('.xlsx'));
     assert.match(xlsx, /V3\.xlsx$/);
     const sheet = execFileSync('unzip', ['-p', join(downloadDir, xlsx), 'xl/worksheets/sheet1.xml'], { encoding: 'utf8' });
-    for (const expected of ['OL-SHA-20261120-001', 'Nord Living BV', 'Shanghai', 'Antwerp', 'Meir 88', 'YP-ANR-100']) {
+    for (const expected of ['OL-ANR-20261120-001', 'Nord Living BV', 'Shanghai', 'Antwerp', newAddress, 'YP-ANR-100',
+      cn ? '上海甬通家具有限公司' : 'Shanghai Yongtong Furniture Co., Ltd.']) {
       assert.ok(sheet.includes(expected), 'Missing from exported SI: ' + expected);
     }
     rmSync(join(downloadDir, xlsx));
@@ -171,7 +195,7 @@ try {
     assert.equal(await page.evaluate(id => S.orders.find(o => o.id === id).docs.length, blank.id), 3);
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(file + ': syntax, pure workflow, invite-to-return workflow, XLSX, blank order/import, ignore, reload and case reset passed');
+    console.log(file + ': syntax, saved sample migration, pure workflow, invite-to-return workflow, XLSX, blank order/import, ignore, reload and case reset passed');
   }
 } finally {
   await browser.close();
